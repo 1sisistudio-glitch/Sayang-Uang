@@ -37,14 +37,15 @@
   </div>
 
   <!-- Mobile Topbar -->
-  <header class="lg:hidden sticky top-0 z-30 bg-white/90 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800/80 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">☰</button>
-      <span class="font-extrabold text-sm tracking-tight">MonTrack</span>
+  <header class="lg:hidden sticky top-0 z-30 bg-white/90 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800/80 px-3 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0">☰</button>
+      <span class="font-extrabold text-sm tracking-tight truncate">MonTrack</span>
     </div>
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button onclick="installPWA()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-2 rounded-xl">📲 Install App</button>
       <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs">🌓</button>
-      <button onclick="openTxModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-2 rounded-xl">+ Transaksi</button>
+      <button onclick="openTxModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold px-2.5 py-2 rounded-xl">+ Transaksi</button>
     </div>
   </header>
 
@@ -52,7 +53,6 @@
     <!-- Sidebar -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-white dark:bg-[#0b1120] border-r border-slate-200 dark:border-slate-800/80 flex flex-col justify-between shrink-0">
       <div class="p-4 overflow-y-auto space-y-4">
-        <!-- Brand -->
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center text-white font-extrabold shadow-md shadow-blue-600/20">M</div>
@@ -64,7 +64,6 @@
           <button onclick="toggleMobileSidebar()" class="lg:hidden text-slate-400 text-sm font-bold px-2">✕</button>
         </div>
 
-        <!-- Workspace Badge -->
         <div class="bg-slate-100 dark:bg-[#131c2e] border border-slate-200/70 dark:border-slate-800 rounded-2xl p-3 flex items-center gap-3">
           <div id="workspaceAvatar" class="w-8 h-8 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">S</div>
           <div class="min-w-0 flex-1">
@@ -73,7 +72,6 @@
           </div>
         </div>
 
-        <!-- Main Nav -->
         <nav class="space-y-1 text-xs font-semibold" id="navMenu">
           <button data-nav="dashboard" onclick="navigate('dashboard')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition"></button>
           <button data-nav="transaksi" onclick="navigate('transaksi')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition"></button>
@@ -82,7 +80,6 @@
           <button data-nav="laporan" onclick="navigate('laporan')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition"></button>
           <button data-nav="simpanan" onclick="navigate('simpanan')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition"></button>
 
-          <!-- Tracker Group -->
           <div>
             <button onclick="toggleTrackerSubmenu()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#131c2e] transition">
               <span class="flex items-center gap-3"><span>📅</span><span>Tracker</span></span>
@@ -100,13 +97,11 @@
           <button data-nav="kalkulator" onclick="navigate('kalkulator')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition"></button>
         </nav>
 
-        <!-- Quick Plus Button -->
         <div class="pt-1 flex justify-center">
           <button onclick="openTxModal()" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-lg shadow-lg shadow-blue-600/30 flex items-center justify-center transition" title="Catat Transaksi Cepat">+</button>
         </div>
       </div>
 
-      <!-- Sidebar Footer -->
       <div class="p-3 border-t border-slate-200 dark:border-slate-800/80 space-y-2 text-[11px]">
         <div class="grid grid-cols-2 gap-1.5 px-1">
           <button onclick="navigate('pengaturan')" class="flex items-center gap-1.5 py-1.5 px-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#131c2e]">
@@ -133,18 +128,21 @@
 
     <!-- Main Area -->
     <div class="flex-1 min-w-0 flex flex-col">
-      <!-- Desktop Topbar -->
       <div class="hidden lg:flex items-center justify-between px-7 py-4 border-b border-slate-200 dark:border-slate-800/70 bg-white/60 dark:bg-[#070b14]/80 backdrop-blur sticky top-0 z-20">
         <div class="flex items-center gap-3">
           <h1 id="pageTitle" class="text-xl font-extrabold tracking-tight">Dashboard</h1>
           <span id="statusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">Offline Ready</span>
         </div>
-        <button onclick="openTxModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-1.5 transition">
-          <span>+</span><span>Transaksi</span>
-        </button>
+        <div class="flex items-center gap-2.5">
+          <button onclick="installPWA()" class="bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-emerald-400 text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+            <span>📲</span><span>Install App</span>
+          </button>
+          <button onclick="openTxModal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-1.5 transition">
+            <span>+</span><span>Transaksi</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Dynamic Content Container -->
       <main id="viewContainer" class="p-4 lg:p-7 space-y-6 flex-1"></main>
     </div>
   </div>
@@ -217,7 +215,7 @@
     };
 
     const DEFAULT_DB = {
-      workspace: { name: 'Satu Sisi Project', plan: 'PRO License Active', affiliateCode: 'SATUSISI10', contactEmail: 'halo@satusisi.id' },
+      workspace: { name: 'Satu Sisi Project', plan: 'PRO License Active', affiliateCode: 'SATUSISI10', contactEmail: 'halo@satusisi.id', sheetsWebhookUrl: '' },
       pin: '',
       accounts: [
         { id: 'a1', name: 'Kas Tunai', type: 'kas', balance: 0 },
@@ -237,11 +235,33 @@
     };
 
     let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(DEFAULT_DB);
+    if (!db.workspace) db.workspace = structuredClone(DEFAULT_DB.workspace);
     let currentRoute = 'dashboard';
     let currentTrackerTab = 'checkin';
     let modalTxType = 'expense';
     let cashflowChart = null;
     let expenseDoughnut = null;
+    let deferredPrompt = null;
+
+    // Install App Handler
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function installPWA() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        return;
+      }
+      alert(
+        'Cara Install Aplikasi:\n' +
+        '• Android / PC (Chrome/Edge): Klik ikon Install di address bar atau menu (⋮) → "Install app" / "Add to Home Screen".\n' +
+        '• iPhone / iPad (Safari): Tap tombol Share (kotak panah atas) → "Add to Home Screen".'
+      );
+    }
 
     function saveDB() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
@@ -253,7 +273,6 @@
       return 'Rp' + Number(num || 0).toLocaleString('id-ID');
     }
 
-    // Theme
     function applyTheme() {
       const saved = localStorage.getItem('montrack_theme') || 'dark';
       const isDark = saved === 'dark';
@@ -268,7 +287,6 @@
       renderView();
     }
 
-    // PIN Lock
     function lockNow() {
       if (!db.pin) {
         alert('PIN belum diatur. Silakan atur PIN di menu Pengaturan terlebih dahulu.');
@@ -295,7 +313,6 @@
       }
     }
 
-    // Navigation
     function toggleMobileSidebar() {
       document.getElementById('sidebar').classList.toggle('-translate-x-full');
     }
@@ -338,7 +355,6 @@
       document.getElementById('workspaceAvatar').innerText = name.charAt(0).toUpperCase();
     }
 
-    // Transaction Modal
     function openTxModal() {
       document.getElementById('mDate').value = new Date().toISOString().slice(0, 10);
       setModalTxType('expense');
@@ -404,7 +420,6 @@
       saveDB();
     }
 
-    // Views
     function cardClass() {
       return 'bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800/80 rounded-2xl p-5';
     }
@@ -442,7 +457,6 @@
       const runwayDays = avgDaily > 0 && netWorth > 0 ? Math.floor(netWorth / avgDaily) : 0;
 
       el.innerHTML = `
-        <!-- Ringkasan Keuangan -->
         <section class="${cardClass()} space-y-5">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-bold text-slate-500 dark:text-slate-300">Ringkasan Keuangan</h2>
@@ -479,7 +493,6 @@
           </div>
         </section>
 
-        <!-- Arus Kas & Runway -->
         <section class="grid grid-cols-1 xl:grid-cols-12 gap-5">
           <div class="${cardClass()} xl:col-span-7 space-y-3">
             <div class="flex items-center justify-between">
@@ -512,7 +525,6 @@
           </div>
         </section>
 
-        <!-- Transaksi Terakhir & Pengeluaran -->
         <section class="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <div class="${cardClass()} space-y-3">
             <div class="flex items-center justify-between">
@@ -920,20 +932,32 @@
 
     function renderSettingsPage(el) {
       el.innerHTML = `
-        <div class="${cardClass()} space-y-4 max-w-xl text-xs">
-          <h3 class="text-sm font-bold">Pengaturan Workspace, PIN & Backup</h3>
-          <form onsubmit="saveSettings(event)" class="space-y-3">
-            <div>
-              <label class="text-slate-400">Nama Workspace / Brand</label>
-              <input type="text" id="setWsName" value="${db.workspace.name}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
-            </div>
-            <div>
-              <label class="text-slate-400">PIN Kunci Aplikasi (Kosongkan jika tanpa PIN)</label>
-              <input type="password" id="setPin" maxlength="6" value="${db.pin || ''}" placeholder="Contoh: 1234" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
-            </div>
-            <button type="submit" class="bg-blue-600 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Pengaturan</button>
-          </form>
-          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2">
+        <div class="space-y-5 max-w-2xl text-xs">
+          <div class="${cardClass()} space-y-4">
+            <h3 class="text-sm font-bold">Pengaturan Workspace, PIN & Google Sheets Opsional</h3>
+            <form onsubmit="saveSettings(event)" class="space-y-3">
+              <div>
+                <label class="text-slate-400">Nama Workspace / Brand</label>
+                <input type="text" id="setWsName" value="${db.workspace.name || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="text-slate-400">PIN Kunci Aplikasi (Kosongkan jika tanpa PIN)</label>
+                <input type="password" id="setPin" maxlength="6" value="${db.pin || ''}" placeholder="Contoh: 1234" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+                <label class="text-slate-400 font-bold block">URL Google Apps Script Web App (Opsional — Google Sheets Pribadi)</label>
+                <input type="url" id="setSheetsUrl" value="${db.workspace.sheetsWebhookUrl || ''}" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+                <p class="text-[11px] text-slate-400">Opsional: pembeli bisa menghubungkan Google Sheets miliknya sendiri lewat Web App Apps Script agar data ter-backup ke cloud pribadinya.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Pengaturan</button>
+                <button type="button" onclick="pushToGoogleSheets()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl">↑ Kirim / Sync ke Sheets</button>
+                <button type="button" onclick="pullFromGoogleSheets()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2.5 rounded-xl">↓ Tarik dari Sheets</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="${cardClass()} flex flex-wrap gap-2">
             <button onclick="exportJSON()" class="bg-slate-200 dark:bg-slate-800 font-bold px-3.5 py-2 rounded-xl">Backup JSON</button>
             <label class="bg-slate-200 dark:bg-slate-800 font-bold px-3.5 py-2 rounded-xl cursor-pointer">
               Restore JSON <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
@@ -942,13 +966,52 @@
         </div>
       `;
     }
+
     function saveSettings(e) {
       e.preventDefault();
       db.workspace.name = document.getElementById('setWsName').value.trim() || 'Workspace';
       db.pin = document.getElementById('setPin').value.trim();
+      db.workspace.sheetsWebhookUrl = document.getElementById('setSheetsUrl').value.trim();
       saveDB();
       alert('Pengaturan tersimpan.');
     }
+
+    async function pushToGoogleSheets() {
+      const url = (document.getElementById('setSheetsUrl')?.value || db.workspace.sheetsWebhookUrl || '').trim();
+      if (!url) return alert('Isi URL Google Apps Script Web App terlebih dahulu.');
+      db.workspace.sheetsWebhookUrl = url;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save', payload: db, updatedAt: new Date().toISOString() })
+        });
+        alert('Permintaan sinkronisasi ke Google Sheets telah dikirim.');
+      } catch (err) {
+        alert('Gagal mengirim ke Google Sheets: ' + err.message);
+      }
+    }
+
+    async function pullFromGoogleSheets() {
+      const url = (document.getElementById('setSheetsUrl')?.value || db.workspace.sheetsWebhookUrl || '').trim();
+      if (!url) return alert('Isi URL Google Apps Script Web App terlebih dahulu.');
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.transactions && data.accounts) {
+          db = { ...structuredClone(DEFAULT_DB), ...data, workspace: { ...structuredClone(DEFAULT_DB.workspace), ...(data.workspace || {}), sheetsWebhookUrl: url } };
+          saveDB();
+          alert('Data berhasil ditarik dari Google Sheets.');
+        } else {
+          alert('Format respon Google Sheets belum sesuai.');
+        }
+      } catch (err) {
+        alert('Gagal menarik data dari Google Sheets (pastikan Web App diset Anyone): ' + err.message);
+      }
+    }
+
     function exportJSON() {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
@@ -982,7 +1045,6 @@
       `;
     }
 
-    // Init
     applyTheme();
     renderWorkspaceInfo();
     renderNavActive();
