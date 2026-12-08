@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MonTrack — Personal & Business Finance Suite</title>
+  <title>Sayang Uang — Personal & Business Finance Suite</title>
   <meta name="theme-color" content="#070b14" />
   <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,13 +20,59 @@
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
 
+  <!-- Auth Screen (Login & Register) -->
+  <div id="authScreen" class="fixed inset-0 z-50 hidden bg-[#070b14] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#0f172a] border border-slate-800 rounded-2xl p-6 space-y-5 text-white">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center font-extrabold text-base">S</div>
+        <div>
+          <h2 class="text-base font-extrabold tracking-tight">Sayang Uang</h2>
+          <p class="text-[11px] text-slate-400">Masuk atau buat akun lokal</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-[#070b14] p-1 rounded-xl text-xs font-bold">
+        <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-blue-600 text-white">Login</button>
+        <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-400">Daftar Akun</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="text-slate-400">Email</label>
+          <input type="email" id="loginEmail" required class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
+        </div>
+        <div>
+          <label class="text-slate-400">Password</label>
+          <input type="password" id="loginPassword" required class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
+        </div>
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 font-bold py-2.5 rounded-xl">Masuk ke Sayang Uang</button>
+      </form>
+
+      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 text-xs hidden">
+        <div>
+          <label class="text-slate-400">Nama Lengkap</label>
+          <input type="text" id="regName" required placeholder="Nama Anda" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
+        </div>
+        <div>
+          <label class="text-slate-400">Email</label>
+          <input type="email" id="regEmail" required placeholder="email@anda.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
+        </div>
+        <div>
+          <label class="text-slate-400">Password</label>
+          <input type="password" id="regPassword" required minlength="4" placeholder="Minimal 4 karakter" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 font-bold py-2.5 rounded-xl">Buat & Masuk Akun</button>
+      </form>
+    </div>
+  </div>
+
   <!-- PIN Lock Screen -->
   <div id="lockScreen" class="fixed inset-0 z-50 hidden bg-[#070b14] flex items-center justify-center p-4">
     <div class="w-full max-w-xs bg-[#0f172a] border border-slate-800 rounded-2xl p-6 text-center space-y-4">
       <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-600/20 text-blue-400 flex items-center justify-center text-xl font-bold">🔒</div>
       <div>
-        <h2 class="text-base font-extrabold text-white">Aplikasi Terkunci</h2>
-        <p class="text-xs text-slate-400 mt-1">Masukkan PIN 4–6 digit untuk membuka data</p>
+        <h2 class="text-base font-extrabold text-white">Sayang Uang Terkunci</h2>
+        <p class="text-xs text-slate-400 mt-1">Masukkan PIN keamanan untuk membuka data</p>
       </div>
       <form onsubmit="unlockApp(event)" class="space-y-3">
         <input type="password" id="unlockPinInput" maxlength="6" required placeholder="••••"
@@ -40,7 +86,7 @@
   <header class="lg:hidden sticky top-0 z-30 bg-white/90 dark:bg-[#0b1120]/95 backdrop-blur border-b border-slate-200 dark:border-slate-800/80 px-3 py-2.5 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2 min-w-0">
       <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0">☰</button>
-      <span class="font-extrabold text-sm tracking-tight truncate">MonTrack</span>
+      <span class="font-extrabold text-sm tracking-tight truncate">Sayang Uang</span>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
       <button onclick="installPWA()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-2 rounded-xl">📲 Install App</button>
@@ -55,9 +101,9 @@
       <div class="p-4 overflow-y-auto space-y-4">
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center text-white font-extrabold shadow-md shadow-blue-600/20">M</div>
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center text-white font-extrabold shadow-md shadow-blue-600/20">S</div>
             <div>
-              <p class="font-extrabold text-sm leading-none">MonTrack</p>
+              <p class="font-extrabold text-sm leading-none">Sayang Uang</p>
               <span class="text-[10px] text-slate-400">Offline & Online Suite</span>
             </div>
           </div>
@@ -65,10 +111,10 @@
         </div>
 
         <div class="bg-slate-100 dark:bg-[#131c2e] border border-slate-200/70 dark:border-slate-800 rounded-2xl p-3 flex items-center gap-3">
-          <div id="workspaceAvatar" class="w-8 h-8 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0">S</div>
+          <div id="workspaceAvatar" class="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 overflow-hidden">S</div>
           <div class="min-w-0 flex-1">
             <p id="workspaceNameDisplay" class="text-xs font-bold truncate">Satu Sisi Project</p>
-            <p id="workspacePlanDisplay" class="text-[10px] text-slate-400">Workspace Lokal</p>
+            <p id="workspacePlanDisplay" class="text-[10px] text-slate-400 truncate">1sisistudio@gmail.com</p>
           </div>
         </div>
 
@@ -119,8 +165,8 @@
           <button onclick="toggleTheme()" class="bg-slate-100 dark:bg-[#131c2e] hover:bg-slate-200 dark:hover:bg-slate-800 py-2 rounded-xl flex flex-col items-center gap-0.5 text-slate-600 dark:text-slate-300 font-semibold">
             <span id="themeIcon">🌙</span><span id="themeLabel">Dark</span>
           </button>
-          <button onclick="resetSessionConfirm()" class="bg-rose-500/10 hover:bg-rose-500/20 py-2 rounded-xl flex flex-col items-center gap-0.5 text-rose-500 font-semibold">
-            <span>↪</span><span>Reset</span>
+          <button onclick="handleLogout()" class="bg-rose-500/10 hover:bg-rose-500/20 py-2 rounded-xl flex flex-col items-center gap-0.5 text-rose-500 font-semibold">
+            <span>↪</span><span>Logout</span>
           </button>
         </div>
       </div>
@@ -163,7 +209,7 @@
 
       <form onsubmit="submitTransaction(event)" class="space-y-3">
         <div>
-          <label class="text-xs font-semibold text-slate-400">Nominal (Rp)</label>
+          <label class="text-xs font-semibold text-slate-400">Nominal</label>
           <input type="number" id="mAmount" required min="1" placeholder="50000"
             class="w-full mt-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700 text-base font-extrabold focus:outline-none focus:border-blue-500" />
         </div>
@@ -197,7 +243,10 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'montrack_suite_v1';
+    const STORAGE_KEY = 'sayang_uang_suite_v1';
+    const AUTH_KEY = 'sayang_uang_auth_v1';
+    const SUPPORT_EMAIL = '1sisistudio@gmail.com';
+
     const NAV_ITEMS = [
       { id: 'dashboard', icon: '⊞', label: 'Dashboard' },
       { id: 'transaksi', icon: '☰', label: 'Transaksi' },
@@ -215,8 +264,39 @@
     };
 
     const DEFAULT_DB = {
-      workspace: { name: 'Satu Sisi Project', plan: 'PRO License Active', affiliateCode: 'SATUSISI10', contactEmail: 'halo@satusisi.id', sheetsWebhookUrl: '' },
-      pin: '',
+      profile: {
+        photo: '',
+        name: 'Fatchiatussalam',
+        email: '1sisistudio@gmail.com',
+        password: 'admin'
+      },
+      preferences: {
+        timezone: 'Asia/Jakarta',
+        currency: 'IDR',
+        pushNotification: true,
+        groupTransactions: true
+      },
+      security: {
+        pin: '',
+        sessions: [
+          { id: 'ses_1', device: 'Browser Perangkat Ini', lastActive: 'Aktif Sekarang', current: true }
+        ]
+      },
+      integrations: {
+        gmailEnabled: false,
+        gmailTarget: '',
+        driveWebhookUrl: '',
+        telegramEnabled: false,
+        telegramBotToken: '',
+        telegramChatId: '',
+        telegramDailyReport: true,
+        telegramBillReminder: true,
+        telegramBalanceMonitor: true,
+        telegramQuickChat: true
+      },
+      workspace: {
+        affiliateCode: 'SAYANGUANG10'
+      },
       accounts: [
         { id: 'a1', name: 'Kas Tunai', type: 'kas', balance: 0 },
         { id: 'a2', name: 'Tabungan Bank', type: 'tabungan', balance: 0 }
@@ -234,21 +314,80 @@
       }
     };
 
-    let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(DEFAULT_DB);
-    if (!db.workspace) db.workspace = structuredClone(DEFAULT_DB.workspace);
+    function mergeWithDefault(raw) {
+      const base = structuredClone(DEFAULT_DB);
+      if (!raw) return base;
+      return {
+        ...base,
+        ...raw,
+        profile: { ...base.profile, ...(raw.profile || {}) },
+        preferences: { ...base.preferences, ...(raw.preferences || {}) },
+        security: { ...base.security, ...(raw.security || {}) },
+        integrations: { ...base.integrations, ...(raw.integrations || {}) },
+        workspace: { ...base.workspace, ...(raw.workspace || {}) },
+        budgets: { ...base.budgets, ...(raw.budgets || {}) },
+        tracker: { ...base.tracker, ...(raw.tracker || {}) }
+      };
+    }
+
+    let db = mergeWithDefault(JSON.parse(localStorage.getItem(STORAGE_KEY)));
+    let isLoggedIn = localStorage.getItem(AUTH_KEY) === 'true';
     let currentRoute = 'dashboard';
     let currentTrackerTab = 'checkin';
+    let currentSettingsTab = 'profil';
     let modalTxType = 'expense';
     let cashflowChart = null;
     let expenseDoughnut = null;
     let deferredPrompt = null;
+
+    // Auth Handlers
+    function checkAuthScreen() {
+      document.getElementById('authScreen').classList.toggle('hidden', isLoggedIn);
+      document.getElementById('loginEmail').value = db.profile.email || '';
+    }
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+      document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+      document.getElementById('tabLogin').className = 'py-2 rounded-lg ' + (isLogin ? 'bg-blue-600 text-white' : 'text-slate-400');
+      document.getElementById('tabRegister').className = 'py-2 rounded-lg ' + (!isLogin ? 'bg-emerald-600 text-white' : 'text-slate-400');
+    }
+    function handleLogin(e) {
+      e.preventDefault();
+      const em = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pw = document.getElementById('loginPassword').value;
+      if (em === (db.profile.email || '').toLowerCase() && pw === db.profile.password) {
+        isLoggedIn = true;
+        localStorage.setItem(AUTH_KEY, 'true');
+        db.security.sessions.unshift({ id: 'ses_' + Date.now(), device: navigator.platform || 'Perangkat Web', lastActive: new Date().toLocaleString('id-ID'), current: false });
+        saveDB();
+        checkAuthScreen();
+      } else {
+        alert('Email atau password tidak sesuai.');
+      }
+    }
+    function handleRegister(e) {
+      e.preventDefault();
+      db.profile.name = document.getElementById('regName').value.trim();
+      db.profile.email = document.getElementById('regEmail').value.trim().toLowerCase();
+      db.profile.password = document.getElementById('regPassword').value;
+      isLoggedIn = true;
+      localStorage.setItem(AUTH_KEY, 'true');
+      saveDB();
+      checkAuthScreen();
+    }
+    function handleLogout() {
+      if (!confirm('Logout dari akun Sayang Uang di perangkat ini?')) return;
+      isLoggedIn = false;
+      localStorage.setItem(AUTH_KEY, 'false');
+      checkAuthScreen();
+    }
 
     // Install App Handler
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
     });
-
     async function installPWA() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
@@ -257,9 +396,9 @@
         return;
       }
       alert(
-        'Cara Install Aplikasi:\n' +
+        'Cara Install Aplikasi Sayang Uang:\n' +
         '• Android / PC (Chrome/Edge): Klik ikon Install di address bar atau menu (⋮) → "Install app" / "Add to Home Screen".\n' +
-        '• iPhone / iPad (Safari): Tap tombol Share (kotak panah atas) → "Add to Home Screen".'
+        '• iPhone / iPad (Safari): Tap tombol Share → "Add to Home Screen".'
       );
     }
 
@@ -269,12 +408,16 @@
       renderView();
     }
 
-    function rp(num) {
-      return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    function formatMoney(num) {
+      const val = Number(num || 0);
+      const cur = db.preferences?.currency || 'IDR';
+      if (cur === 'USD') return '$' + val.toLocaleString('en-US');
+      if (cur === 'EUR') return '€' + val.toLocaleString('de-DE');
+      return 'Rp' + val.toLocaleString('id-ID');
     }
 
     function applyTheme() {
-      const saved = localStorage.getItem('montrack_theme') || 'dark';
+      const saved = localStorage.getItem('sayang_uang_theme') || 'dark';
       const isDark = saved === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
       document.getElementById('themeIcon').innerText = isDark ? '🌙' : '☀️';
@@ -282,15 +425,15 @@
     }
     function toggleTheme() {
       const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-      localStorage.setItem('montrack_theme', next);
+      localStorage.setItem('sayang_uang_theme', next);
       applyTheme();
       renderView();
     }
 
     function lockNow() {
-      if (!db.pin) {
-        alert('PIN belum diatur. Silakan atur PIN di menu Pengaturan terlebih dahulu.');
-        navigate('pengaturan');
+      if (!db.security.pin) {
+        alert('PIN Keamanan belum diatur. Silakan atur di Pengaturan → Keamanan.');
+        navigate('pengaturan', null, 'keamanan');
         return;
       }
       document.getElementById('unlockPinInput').value = '';
@@ -298,18 +441,10 @@
     }
     function unlockApp(e) {
       e.preventDefault();
-      if (document.getElementById('unlockPinInput').value === db.pin) {
+      if (document.getElementById('unlockPinInput').value === db.security.pin) {
         document.getElementById('lockScreen').classList.add('hidden');
       } else {
-        alert('PIN salah.');
-      }
-    }
-
-    function resetSessionConfirm() {
-      if (confirm('Reset seluruh data aplikasi ke kondisi awal?')) {
-        localStorage.removeItem(STORAGE_KEY);
-        db = structuredClone(DEFAULT_DB);
-        saveDB();
+        alert('PIN keamanan salah.');
       }
     }
 
@@ -319,9 +454,10 @@
     function toggleTrackerSubmenu() {
       document.getElementById('trackerSubmenu').classList.toggle('hidden');
     }
-    function navigate(route, trackerTab = null) {
+    function navigate(route, trackerTab = null, settingsTab = null) {
       currentRoute = route;
       if (trackerTab) currentTrackerTab = trackerTab;
+      if (settingsTab) currentSettingsTab = settingsTab;
       document.getElementById('sidebar').classList.add('-translate-x-full');
       renderNavActive();
       renderView();
@@ -349,16 +485,22 @@
     }
 
     function renderWorkspaceInfo() {
-      const name = db.workspace?.name || 'Workspace';
+      const name = db.profile?.name || 'Pengguna';
+      const email = db.profile?.email || SUPPORT_EMAIL;
       document.getElementById('workspaceNameDisplay').innerText = name;
-      document.getElementById('workspacePlanDisplay').innerText = db.workspace?.plan || 'PRO License Active';
-      document.getElementById('workspaceAvatar').innerText = name.charAt(0).toUpperCase();
+      document.getElementById('workspacePlanDisplay').innerText = email;
+      const av = document.getElementById('workspaceAvatar');
+      if (db.profile?.photo) {
+        av.innerHTML = `<img src="${db.profile.photo}" alt="Foto Profil" class="w-full h-full object-cover" />`;
+      } else {
+        av.innerHTML = name.charAt(0).toUpperCase();
+      }
     }
 
     function openTxModal() {
       document.getElementById('mDate').value = new Date().toISOString().slice(0, 10);
       setModalTxType('expense');
-      const opts = db.accounts.map(a => `<option value="${a.id}">${a.name} (${rp(a.balance)})</option>`).join('');
+      const opts = db.accounts.map(a => `<option value="${a.id}">${a.name} (${formatMoney(a.balance)})</option>`).join('');
       document.getElementById('mAccount').innerHTML = opts;
       document.getElementById('mToAccount').innerHTML = opts;
       document.getElementById('txModal').classList.remove('hidden');
@@ -460,12 +602,12 @@
         <section class="${cardClass()} space-y-5">
           <div class="flex items-center justify-between">
             <h2 class="text-sm font-bold text-slate-500 dark:text-slate-300">Ringkasan Keuangan</h2>
-            <span class="text-[11px] text-slate-400">Bulan ini (${monthKey})</span>
+            <span class="text-[11px] text-slate-400">Zona: ${db.preferences.timezone} • ${monthKey}</span>
           </div>
           <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-center">
             <div class="xl:col-span-5 space-y-2.5">
               <p class="text-xs text-slate-400">Total Aset Bersih</p>
-              <p class="text-3xl font-extrabold tracking-tight">${rp(netWorth)}</p>
+              <p class="text-3xl font-extrabold tracking-tight">${formatMoney(netWorth)}</p>
               <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden flex">
                 <div style="width:${kasPct}%" class="bg-blue-500 h-full"></div>
                 <div style="width:${tabPct}%" class="bg-amber-400 h-full"></div>
@@ -478,15 +620,15 @@
             <div class="xl:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div class="rounded-xl p-4 bg-blue-500/10 border border-blue-500/20">
                 <p class="text-xs font-bold text-blue-400">Saldo Kas</p>
-                <p class="text-lg font-extrabold mt-2">${rp(kasTotal)}</p>
+                <p class="text-lg font-extrabold mt-2">${formatMoney(kasTotal)}</p>
               </div>
               <div class="rounded-xl p-4 bg-amber-500/10 border border-amber-500/20">
                 <p class="text-xs font-bold text-amber-400">Tabungan</p>
-                <p class="text-lg font-extrabold mt-2">${rp(tabTotal)}</p>
+                <p class="text-lg font-extrabold mt-2">${formatMoney(tabTotal)}</p>
               </div>
               <div class="rounded-xl p-4 bg-purple-500/10 border border-purple-500/20">
                 <p class="text-xs font-bold text-purple-400">Budget Tersisa</p>
-                <p class="text-lg font-extrabold mt-2">${totalBudget > 0 ? rp(budgetLeft) : 'Belum Diatur'}</p>
+                <p class="text-lg font-extrabold mt-2">${totalBudget > 0 ? formatMoney(budgetLeft) : 'Belum Diatur'}</p>
                 <button onclick="navigate('budget')" class="text-[11px] text-indigo-400 hover:underline mt-1">Atur anggaran →</button>
               </div>
             </div>
@@ -520,7 +662,7 @@
             </div>
             <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-200 dark:border-slate-800">
               <span class="text-slate-400">Rata-rata Harian</span>
-              <span class="font-extrabold">${rp(avgDaily)}</span>
+              <span class="font-extrabold">${formatMoney(avgDaily)}</span>
             </div>
           </div>
         </section>
@@ -543,7 +685,7 @@
                       <p class="text-[11px] text-slate-400">${t.date} ${t.note ? '• ' + t.note : ''}</p>
                     </div>
                     <span class="font-extrabold ${t.type === 'expense' ? 'text-rose-400' : t.type === 'income' ? 'text-emerald-400' : 'text-blue-400'}">
-                      ${t.type === 'expense' ? '-' : t.type === 'income' ? '+' : ''}${rp(t.amount)}
+                      ${t.type === 'expense' ? '-' : t.type === 'income' ? '+' : ''}${formatMoney(t.amount)}
                     </span>
                   </div>`).join('')}</div>`
             }
@@ -563,7 +705,6 @@
           </div>
         </section>
       `;
-
       buildDashboardCharts();
     }
 
@@ -600,7 +741,7 @@
             responsive: true, maintainAspectRatio: false,
             scales: {
               x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
-              y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 }, callback: v => 'Rp' + v.toLocaleString('id-ID') } }
+              y: { grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 }, callback: v => Number(v).toLocaleString('id-ID') } }
             },
             plugins: { legend: { display: false } }
           }
@@ -634,10 +775,25 @@
     }
 
     function renderTransactionsPage(el) {
+      const grouped = db.preferences.groupTransactions;
+      const rowsHtml = db.transactions.length === 0
+        ? `<tr><td colspan="5" class="py-8 text-center text-slate-400">Belum ada transaksi.</td></tr>`
+        : db.transactions.map(t => `
+            <tr>
+              <td class="py-3 text-slate-400">${t.date}</td>
+              <td class="font-bold">${t.category}</td>
+              <td class="text-slate-400">${t.note || '-'}</td>
+              <td class="text-right font-extrabold ${t.type === 'expense' ? 'text-rose-400' : t.type === 'income' ? 'text-emerald-400' : 'text-blue-400'}">${formatMoney(t.amount)}</td>
+              <td class="text-right"><button onclick="deleteTx('${t.id}')" class="text-rose-400 hover:underline">Hapus</button></td>
+            </tr>`).join('');
+
       el.innerHTML = `
         <div class="${cardClass()} space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="text-base font-bold">Semua Transaksi (${db.transactions.length})</h2>
+            <div>
+              <h2 class="text-base font-bold">Semua Transaksi (${db.transactions.length})</h2>
+              <p class="text-[11px] text-slate-400">Pengelompokan Transaksi: ${grouped ? 'Aktif' : 'Nonaktif'}</p>
+            </div>
             <button onclick="openTxModal()" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">+ Tambah Transaksi</button>
           </div>
           <div class="overflow-x-auto">
@@ -645,18 +801,7 @@
               <thead class="text-slate-400 border-b border-slate-200 dark:border-slate-800">
                 <tr><th class="py-2.5">Tanggal</th><th>Kategori</th><th>Catatan</th><th class="text-right">Nominal</th><th class="text-right">Aksi</th></tr>
               </thead>
-              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-                ${db.transactions.length === 0
-                  ? `<tr><td colspan="5" class="py-8 text-center text-slate-400">Belum ada transaksi.</td></tr>`
-                  : db.transactions.map(t => `
-                    <tr>
-                      <td class="py-3 text-slate-400">${t.date}</td>
-                      <td class="font-bold">${t.category}</td>
-                      <td class="text-slate-400">${t.note || '-'}</td>
-                      <td class="text-right font-extrabold ${t.type === 'expense' ? 'text-rose-400' : t.type === 'income' ? 'text-emerald-400' : 'text-blue-400'}">${rp(t.amount)}</td>
-                      <td class="text-right"><button onclick="deleteTx('${t.id}')" class="text-rose-400 hover:underline">Hapus</button></td>
-                    </tr>`).join('')}
-              </tbody>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">${rowsHtml}</tbody>
             </table>
           </div>
         </div>
@@ -697,7 +842,7 @@
                 <div class="p-4 rounded-xl bg-slate-100 dark:bg-[#131c2e] border border-slate-200 dark:border-slate-800">
                   <span class="text-[10px] uppercase font-bold text-blue-400">${a.type}</span>
                   <p class="font-bold text-sm mt-1">${a.name}</p>
-                  <p class="text-lg font-extrabold mt-2">${rp(a.balance)}</p>
+                  <p class="text-lg font-extrabold mt-2">${formatMoney(a.balance)}</p>
                 </div>`).join('')}
             </div>
           </div>
@@ -729,7 +874,7 @@
                   <div class="flex justify-between items-center">
                     <span class="font-bold">${cat}</span>
                     <div class="flex items-center gap-2">
-                      <span class="text-slate-400">${rp(used)} / ${rp(limit)}</span>
+                      <span class="text-slate-400">${formatMoney(used)} / ${formatMoney(limit)}</span>
                       <button onclick="editBudgetLimit('${cat}', ${limit})" class="text-blue-400 hover:underline">Ubah</button>
                     </div>
                   </div>
@@ -743,7 +888,7 @@
       `;
     }
     function editBudgetLimit(cat, current) {
-      const v = prompt(`Target budget bulanan untuk ${cat} (Rp):`, current);
+      const v = prompt(`Target budget bulanan untuk ${cat}:`, current);
       if (v !== null && !isNaN(Number(v))) {
         db.budgets[cat] = Number(v);
         saveDB();
@@ -755,25 +900,15 @@
       const exp = db.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
       el.innerHTML = `
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="${cardClass()}"><p class="text-xs text-slate-400">Total Pemasukan</p><p class="text-2xl font-extrabold text-emerald-400 mt-1">${rp(inc)}</p></div>
-          <div class="${cardClass()}"><p class="text-xs text-slate-400">Total Pengeluaran</p><p class="text-2xl font-extrabold text-rose-400 mt-1">${rp(exp)}</p></div>
-          <div class="${cardClass()}"><p class="text-xs text-slate-400">Selisih Arus Kas</p><p class="text-2xl font-extrabold text-blue-400 mt-1">${rp(inc - exp)}</p></div>
+          <div class="${cardClass()}"><p class="text-xs text-slate-400">Total Pemasukan</p><p class="text-2xl font-extrabold text-emerald-400 mt-1">${formatMoney(inc)}</p></div>
+          <div class="${cardClass()}"><p class="text-xs text-slate-400">Total Pengeluaran</p><p class="text-2xl font-extrabold text-rose-400 mt-1">${formatMoney(exp)}</p></div>
+          <div class="${cardClass()}"><p class="text-xs text-slate-400">Selisih Arus Kas</p><p class="text-2xl font-extrabold text-blue-400 mt-1">${formatMoney(inc - exp)}</p></div>
         </div>
         <div class="${cardClass()} flex flex-wrap items-center justify-between gap-3">
           <div><h3 class="text-sm font-bold">Ekspor Laporan</h3><p class="text-xs text-slate-400">Unduh rekap transaksi dalam format CSV agar mudah dibuka di Excel / Sheets.</p></div>
-          <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">Download CSV</button>
+          <button onclick="exportTransactionsCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">Download CSV</button>
         </div>
       `;
-    }
-    function exportCSV() {
-      let csv = 'Tanggal,Tipe,Kategori,Nominal,Catatan\n';
-      db.transactions.forEach(t => {
-        csv += `${t.date},${t.type},"${t.category}",${t.amount},"${(t.note || '').replace(/,/g, ' ')}"\n`;
-      });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = `laporan-montrack-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
     }
 
     function renderSavingsPage(el) {
@@ -789,7 +924,7 @@
               return `
                 <div class="p-4 rounded-2xl bg-slate-100 dark:bg-[#131c2e] border border-slate-200 dark:border-slate-800 space-y-2.5">
                   <div class="flex justify-between text-xs font-bold"><span>${s.name}</span><span>${pct}%</span></div>
-                  <p class="text-base font-extrabold">${rp(s.current)} <span class="text-xs font-normal text-slate-400">/ ${rp(s.target)}</span></p>
+                  <p class="text-base font-extrabold">${formatMoney(s.current)} <span class="text-xs font-normal text-slate-400">/ ${formatMoney(s.target)}</span></p>
                   <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div style="width:${pct}%" class="h-full bg-blue-500"></div></div>
                   <button onclick="topupSaving('${s.id}')" class="text-xs font-bold text-blue-400 hover:underline">+ Tambah Setoran</button>
                 </div>`;
@@ -800,14 +935,14 @@
     }
     function addSavingGoal() {
       const name = prompt('Nama target simpanan:');
-      const target = Number(prompt('Target nominal (Rp):'));
+      const target = Number(prompt('Target nominal:'));
       if (name && target > 0) {
         db.savings.push({ id: 's_' + Date.now(), name, target, current: 0 });
         saveDB();
       }
     }
     function topupSaving(id) {
-      const add = Number(prompt('Nominal setoran (Rp):'));
+      const add = Number(prompt('Nominal setoran:'));
       const g = db.savings.find(x => x.id === id);
       if (g && add > 0) { g.current += add; saveDB(); }
     }
@@ -840,19 +975,19 @@
         body.innerHTML = `
           <h3 class="text-sm font-bold">Kalender Aktivitas Transaksi</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 text-xs">
-            ${db.transactions.slice(0, 12).map(t => `<div class="p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e]"><p class="font-bold">${t.date}</p><p class="text-slate-400">${t.category} • ${rp(t.amount)}</p></div>`).join('') || '<p class="text-slate-400">Belum ada transaksi di kalender.</p>'}
+            ${db.transactions.slice(0, 12).map(t => `<div class="p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e]"><p class="font-bold">${t.date}</p><p class="text-slate-400">${t.category} • ${formatMoney(t.amount)}</p></div>`).join('') || '<p class="text-slate-400">Belum ada transaksi di kalender.</p>'}
           </div>`;
       } else if (currentTrackerTab === 'tagihan') {
         body.innerHTML = `
           <div class="flex justify-between items-center"><h3 class="text-sm font-bold">Daftar Tagihan</h3><button onclick="addBill()" class="text-xs font-bold text-blue-400">+ Tambah Tagihan</button></div>
           <div class="space-y-2 text-xs">
-            ${db.tracker.bills.map(b => `<div class="p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e] flex justify-between items-center"><div><p class="font-bold">${b.title}</p><p class="text-slate-400">Jatuh tempo: ${b.dueDate}</p></div><span class="font-extrabold">${rp(b.amount)}</span></div>`).join('')}
+            ${db.tracker.bills.map(b => `<div class="p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e] flex justify-between items-center"><div><p class="font-bold">${b.title}</p><p class="text-slate-400">Jatuh tempo: ${b.dueDate}</p></div><span class="font-extrabold">${formatMoney(b.amount)}</span></div>`).join('')}
           </div>`;
       } else {
         body.innerHTML = `
           <div class="flex justify-between items-center"><h3 class="text-sm font-bold">Langganan & Pengeluaran Rutin</h3><button onclick="addSub()" class="text-xs font-bold text-blue-400">+ Tambah Rutin</button></div>
           <div class="space-y-2 text-xs">
-            ${db.tracker.subscriptions.map(s => `<div class="p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e] flex justify-between items-center"><div><p class="font-bold">${s.title}</p><p class="text-slate-400">${s.cycle}</p></div><span class="font-extrabold">${rp(s.amount)}</span></div>`).join('')}
+            ${db.tracker.subscriptions.map(s => `<div class="p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e] flex justify-between items-center"><div><p class="font-bold">${s.title}</p><p class="text-slate-400">${s.cycle}</p></div><span class="font-extrabold">${formatMoney(s.amount)}</span></div>`).join('')}
           </div>`;
       }
     }
@@ -863,21 +998,21 @@
     }
     function addBill() {
       const title = prompt('Nama tagihan:');
-      const amount = Number(prompt('Nominal (Rp):'));
+      const amount = Number(prompt('Nominal:'));
       if (title && amount > 0) { db.tracker.bills.push({ id: 'b_' + Date.now(), title, amount, dueDate: '2026-12-25', paid: false }); saveDB(); }
     }
     function addSub() {
       const title = prompt('Nama langganan/rutin:');
-      const amount = Number(prompt('Nominal (Rp):'));
+      const amount = Number(prompt('Nominal:'));
       if (title && amount > 0) { db.tracker.subscriptions.push({ id: 'sub_' + Date.now(), title, amount, cycle: 'Bulanan', active: true }); saveDB(); }
     }
 
     function renderAffiliatePage(el) {
-      const code = db.workspace.affiliateCode || 'SATUSISI10';
+      const code = db.workspace.affiliateCode || 'SAYANGUANG10';
       el.innerHTML = `
         <div class="${cardClass()} space-y-4 max-w-2xl">
           <h3 class="text-base font-bold">Program Affiliate</h3>
-          <p class="text-xs text-slate-400">Bagikan kode referral/promo Anda untuk membantu promosi dan tracking komisi penjualan produk digital.</p>
+          <p class="text-xs text-slate-400">Bagikan kode referral Sayang Uang untuk membantu promosi dan tracking komisi penjualan produk digital.</p>
           <div class="p-4 rounded-xl bg-slate-100 dark:bg-[#131c2e] flex items-center justify-between">
             <div><p class="text-[11px] text-slate-400">Kode Affiliate Aktif</p><p class="text-base font-extrabold text-blue-400">${code}</p></div>
             <button onclick="navigator.clipboard.writeText('${code}'); alert('Kode disalin!')" class="bg-blue-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Salin Kode</button>
@@ -891,7 +1026,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="${cardClass()} space-y-3 text-xs">
             <h3 class="text-sm font-bold">Kalkulator Dana Darurat</h3>
-            <label class="block text-slate-400">Pengeluaran Bulanan (Rp)</label>
+            <label class="block text-slate-400">Pengeluaran Bulanan</label>
             <input type="number" id="calcExp" value="3000000" oninput="calcEmergency()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
             <label class="block text-slate-400">Target Bulan (3, 6, 12)</label>
             <input type="number" id="calcMonths" value="6" oninput="calcEmergency()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
@@ -903,7 +1038,7 @@
 
           <div class="${cardClass()} space-y-3 text-xs">
             <h3 class="text-sm font-bold">Kalkulator Target Tabungan</h3>
-            <label class="block text-slate-400">Target Nominal (Rp)</label>
+            <label class="block text-slate-400">Target Nominal</label>
             <input type="number" id="calcGoal" value="12000000" oninput="calcSavingPlan()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
             <label class="block text-slate-400">Jangka Waktu (Bulan)</label>
             <input type="number" id="calcDur" value="6" oninput="calcSavingPlan()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
@@ -921,131 +1056,398 @@
       const e = Number(document.getElementById('calcExp')?.value || 0);
       const m = Number(document.getElementById('calcMonths')?.value || 0);
       const out = document.getElementById('calcEmergencyResult');
-      if (out) out.innerText = rp(e * m);
+      if (out) out.innerText = formatMoney(e * m);
     }
     function calcSavingPlan() {
       const g = Number(document.getElementById('calcGoal')?.value || 0);
       const d = Math.max(1, Number(document.getElementById('calcDur')?.value || 1));
       const out = document.getElementById('calcSavingResult');
-      if (out) out.innerText = rp(Math.ceil(g / d)) + ' / bln';
+      if (out) out.innerText = formatMoney(Math.ceil(g / d)) + ' / bln';
     }
 
+    // Settings Page with 5 Sections
     function renderSettingsPage(el) {
-      el.innerHTML = `
-        <div class="space-y-5 max-w-2xl text-xs">
-          <div class="${cardClass()} space-y-4">
-            <h3 class="text-sm font-bold">Pengaturan Workspace, PIN & Google Sheets Opsional</h3>
-            <form onsubmit="saveSettings(event)" class="space-y-3">
-              <div>
-                <label class="text-slate-400">Nama Workspace / Brand</label>
-                <input type="text" id="setWsName" value="${db.workspace.name || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
-              </div>
-              <div>
-                <label class="text-slate-400">PIN Kunci Aplikasi (Kosongkan jika tanpa PIN)</label>
-                <input type="password" id="setPin" maxlength="6" value="${db.pin || ''}" placeholder="Contoh: 1234" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
-              </div>
-              <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
-                <label class="text-slate-400 font-bold block">URL Google Apps Script Web App (Opsional — Google Sheets Pribadi)</label>
-                <input type="url" id="setSheetsUrl" value="${db.workspace.sheetsWebhookUrl || ''}" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
-                <p class="text-[11px] text-slate-400">Opsional: pembeli bisa menghubungkan Google Sheets miliknya sendiri lewat Web App Apps Script agar data ter-backup ke cloud pribadinya.</p>
-              </div>
-              <div class="flex flex-wrap gap-2 pt-1">
-                <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Pengaturan</button>
-                <button type="button" onclick="pushToGoogleSheets()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl">↑ Kirim / Sync ke Sheets</button>
-                <button type="button" onclick="pullFromGoogleSheets()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2.5 rounded-xl">↓ Tarik dari Sheets</button>
-              </div>
-            </form>
-          </div>
+      const sTabs = [
+        { id: 'profil', label: '1. Profil' },
+        { id: 'preferensi', label: '2. Preferensi' },
+        { id: 'keamanan', label: '3. Keamanan' },
+        { id: 'integrasi', label: '4. Integrasi' },
+        { id: 'data', label: '5. Data' }
+      ];
 
-          <div class="${cardClass()} flex flex-wrap gap-2">
-            <button onclick="exportJSON()" class="bg-slate-200 dark:bg-slate-800 font-bold px-3.5 py-2 rounded-xl">Backup JSON</button>
-            <label class="bg-slate-200 dark:bg-slate-800 font-bold px-3.5 py-2 rounded-xl cursor-pointer">
-              Restore JSON <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
-            </label>
+      el.innerHTML = `
+        <div class="space-y-5 max-w-3xl text-xs">
+          <div class="flex flex-wrap gap-2">
+            ${sTabs.map(t => `<button onclick="navigate('pengaturan', null, '${t.id}')" class="px-3.5 py-2 rounded-xl font-bold ${currentSettingsTab === t.id ? 'bg-blue-600 text-white' : 'bg-white dark:bg-[#0f172a] text-slate-400 border border-slate-200 dark:border-slate-800'}">${t.label}</button>`).join('')}
           </div>
+          <div id="settingsBody"></div>
         </div>
       `;
-    }
+      const body = document.getElementById('settingsBody');
 
-    function saveSettings(e) {
-      e.preventDefault();
-      db.workspace.name = document.getElementById('setWsName').value.trim() || 'Workspace';
-      db.pin = document.getElementById('setPin').value.trim();
-      db.workspace.sheetsWebhookUrl = document.getElementById('setSheetsUrl').value.trim();
-      saveDB();
-      alert('Pengaturan tersimpan.');
-    }
+      if (currentSettingsTab === 'profil') {
+        body.innerHTML = `
+          <form onsubmit="saveProfile(event)" class="${cardClass()} space-y-4">
+            <h3 class="text-sm font-bold">Mengubah Profil</h3>
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-full bg-indigo-600 text-white font-extrabold text-lg flex items-center justify-center overflow-hidden shrink-0">
+                ${db.profile.photo ? `<img src="${db.profile.photo}" class="w-full h-full object-cover" />` : (db.profile.name || 'S').charAt(0).toUpperCase()}
+              </div>
+              <label class="bg-slate-100 dark:bg-[#131c2e] border border-slate-200 dark:border-slate-700 font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+                Upload Photo <input type="file" accept="image/*" onchange="uploadPhoto(event)" class="hidden" />
+              </label>
+            </div>
+            <div>
+              <label class="text-slate-400">Nama</label>
+              <input type="text" id="profName" required value="${db.profile.name || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="text-slate-400">Email</label>
+              <input type="email" id="profEmail" required value="${db.profile.email || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+            </div>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Profil</button>
+          </form>
+        `;
+      } else if (currentSettingsTab === 'preferensi') {
+        body.innerHTML = `
+          <form onsubmit="savePreferences(event)" class="${cardClass()} space-y-4">
+            <h3 class="text-sm font-bold">Preferensi Aplikasi</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="text-slate-400">Pengaturan Zona Waktu</label>
+                <select id="prefTz" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700">
+                  <option value="Asia/Jakarta" ${db.preferences.timezone === 'Asia/Jakarta' ? 'selected' : ''}>WIB (Asia/Jakarta)</option>
+                  <option value="Asia/Makassar" ${db.preferences.timezone === 'Asia/Makassar' ? 'selected' : ''}>WITA (Asia/Makassar)</option>
+                  <option value="Asia/Jayapura" ${db.preferences.timezone === 'Asia/Jayapura' ? 'selected' : ''}>WIT (Asia/Jayapura)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-slate-400">Mata Uang</label>
+                <select id="prefCurr" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700">
+                  <option value="IDR" ${db.preferences.currency === 'IDR' ? 'selected' : ''}>IDR (Rupiah)</option>
+                  <option value="USD" ${db.preferences.currency === 'USD' ? 'selected' : ''}>USD ($)</option>
+                  <option value="EUR" ${db.preferences.currency === 'EUR' ? 'selected' : ''}>EUR (€)</option>
+                </select>
+              </div>
+            </div>
+            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e] cursor-pointer">
+              <span class="font-semibold">Push Notification</span>
+              <input type="checkbox" id="prefPush" ${db.preferences.pushNotification ? 'checked' : ''} class="w-4 h-4 accent-blue-600" />
+            </label>
+            <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e] cursor-pointer">
+              <span class="font-semibold">Aktifkan Pengelompokan Transaksi</span>
+              <input type="checkbox" id="prefGroup" ${db.preferences.groupTransactions ? 'checked' : ''} class="w-4 h-4 accent-blue-600" />
+            </label>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Preferensi</button>
+          </form>
+        `;
+      } else if (currentSettingsTab === 'keamanan') {
+        body.innerHTML = `
+          <div class="${cardClass()} space-y-5">
+            <h3 class="text-sm font-bold">Keamanan Akun & Perangkat</h3>
+            <form onsubmit="saveSecurity(event)" class="space-y-3">
+              <div>
+                <label class="text-slate-400">Ubah Password</label>
+                <input type="password" id="secPass" placeholder="Kosongkan jika tidak ingin mengubah password" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="text-slate-400">PIN Keamanan (4–6 digit)</label>
+                <input type="password" id="secPin" maxlength="6" value="${db.security.pin || ''}" placeholder="Contoh: 1234" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+              </div>
+              <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Keamanan</button>
+            </form>
 
-    async function pushToGoogleSheets() {
-      const url = (document.getElementById('setSheetsUrl')?.value || db.workspace.sheetsWebhookUrl || '').trim();
-      if (!url) return alert('Isi URL Google Apps Script Web App terlebih dahulu.');
-      db.workspace.sheetsWebhookUrl = url;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-      try {
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'save', payload: db, updatedAt: new Date().toISOString() })
-        });
-        alert('Permintaan sinkronisasi ke Google Sheets telah dikirim.');
-      } catch (err) {
-        alert('Gagal mengirim ke Google Sheets: ' + err.message);
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <p class="font-bold">Sesi & Perangkat</p>
+              ${db.security.sessions.slice(0, 5).map(s => `
+                <div class="p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e] flex items-center justify-between">
+                  <div><p class="font-bold">${s.device}</p><p class="text-[11px] text-slate-400">${s.lastActive}</p></div>
+                  <span class="text-[10px] font-bold text-emerald-400">Sesi</span>
+                </div>`).join('')}
+              <button type="button" onclick="handleLogout()" class="mt-2 bg-rose-600/15 text-rose-400 font-bold px-3.5 py-2 rounded-xl">Logout Sesi Ini</button>
+            </div>
+          </div>
+        `;
+      } else if (currentSettingsTab === 'integrasi') {
+        const ig = db.integrations;
+        body.innerHTML = `
+          <form onsubmit="saveIntegrations(event)" class="${cardClass()} space-y-5">
+            <h3 class="text-sm font-bold">Integrasi Gmail, Drive & Telegram</h3>
+
+            <!-- Gmail -->
+            <div class="p-4 rounded-xl bg-slate-100 dark:bg-[#131c2e] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold">Integrasi Gmail</span>
+                <input type="checkbox" id="igGmailOn" ${ig.gmailEnabled ? 'checked' : ''} class="w-4 h-4 accent-blue-600" />
+              </div>
+              <input type="email" id="igGmailTarget" value="${ig.gmailTarget || ''}" placeholder="Email tujuan rekap/notifikasi (mis. ${db.profile.email})" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+            </div>
+
+            <!-- Drive -->
+            <div class="p-4 rounded-xl bg-slate-100 dark:bg-[#131c2e] space-y-2.5">
+              <span class="font-bold block">Integrasi Google Drive / Sheets Web App</span>
+              <input type="url" id="igDriveUrl" value="${ig.driveWebhookUrl || ''}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="syncDrivePush()" class="bg-indigo-600 text-white font-bold px-3 py-1.5 rounded-lg">↑ Sync ke Drive/Sheets</button>
+                <button type="button" onclick="syncDrivePull()" class="bg-slate-700 text-white font-bold px-3 py-1.5 rounded-lg">↓ Tarik dari Drive/Sheets</button>
+              </div>
+            </div>
+
+            <!-- Telegram -->
+            <div class="p-4 rounded-xl bg-slate-100 dark:bg-[#131c2e] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-bold">Integrasi Telegram Bot</span>
+                <input type="checkbox" id="igTgOn" ${ig.telegramEnabled ? 'checked' : ''} class="w-4 h-4 accent-blue-600" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="igTgToken" value="${ig.telegramBotToken || ''}" placeholder="Bot Token (123456:ABC...)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+                <input type="text" id="igTgChatId" value="${ig.telegramChatId || ''}" placeholder="Chat ID Telegram" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                <label class="flex items-center gap-2"><input type="checkbox" id="igTgDaily" ${ig.telegramDailyReport ? 'checked' : ''} class="accent-blue-600" /><span>Laporan Keuangan Harian</span></label>
+                <label class="flex items-center gap-2"><input type="checkbox" id="igTgBill" ${ig.telegramBillReminder ? 'checked' : ''} class="accent-blue-600" /><span>Pengingat Tagihan Otomatis</span></label>
+                <label class="flex items-center gap-2"><input type="checkbox" id="igTgBal" ${ig.telegramBalanceMonitor ? 'checked' : ''} class="accent-blue-600" /><span>Monitor Saldo Real-Time</span></label>
+                <label class="flex items-center gap-2"><input type="checkbox" id="igTgChat" ${ig.telegramQuickChat ? 'checked' : ''} class="accent-blue-600" /><span>Input Transaksi Cepat via Chat</span></label>
+              </div>
+              <button type="button" onclick="testTelegramMessage()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl">Kirim Ringkasan Test ke Telegram</button>
+            </div>
+
+            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Integrasi</button>
+          </form>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="${cardClass()} space-y-5">
+            <h3 class="text-sm font-bold">Manajemen Data & Kontrol Akun</h3>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="exportTransactionsCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl">Export Transaksi (.CSV)</button>
+              <button onclick="exportAccountsCSV()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Export Daftar Akun (.CSV)</button>
+              <button onclick="exportFullJSON()" class="bg-slate-200 dark:bg-slate-800 font-bold px-4 py-2.5 rounded-xl">Backup Penuh (.JSON)</button>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+              <p class="font-bold text-rose-400">Kontrol Data & Keamanan Akun</p>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="resetAllDataOnly()" class="bg-amber-500/15 text-amber-400 border border-amber-500/30 font-bold px-4 py-2.5 rounded-xl">Reset Semua Data</button>
+                <button onclick="deleteAccountPermanently()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2.5 rounded-xl">Hapus Akun Permanen</button>
+              </div>
+            </div>
+          </div>
+        `;
       }
     }
 
-    async function pullFromGoogleSheets() {
-      const url = (document.getElementById('setSheetsUrl')?.value || db.workspace.sheetsWebhookUrl || '').trim();
+    function uploadPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        db.profile.photo = ev.target.result;
+        saveDB();
+      };
+      r.readAsDataURL(file);
+    }
+    function saveProfile(e) {
+      e.preventDefault();
+      db.profile.name = document.getElementById('profName').value.trim();
+      db.profile.email = document.getElementById('profEmail').value.trim().toLowerCase();
+      saveDB();
+      alert('Profil berhasil diperbarui.');
+    }
+    function savePreferences(e) {
+      e.preventDefault();
+      db.preferences.timezone = document.getElementById('prefTz').value;
+      db.preferences.currency = document.getElementById('prefCurr').value;
+      db.preferences.pushNotification = document.getElementById('prefPush').checked;
+      db.preferences.groupTransactions = document.getElementById('prefGroup').checked;
+      saveDB();
+      alert('Preferensi berhasil disimpan.');
+    }
+    function saveSecurity(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('secPass').value;
+      if (newPass) db.profile.password = newPass;
+      db.security.pin = document.getElementById('secPin').value.trim();
+      saveDB();
+      alert('Pengaturan keamanan tersimpan.');
+    }
+    function saveIntegrations(e) {
+      e.preventDefault();
+      db.integrations.gmailEnabled = document.getElementById('igGmailOn').checked;
+      db.integrations.gmailTarget = document.getElementById('igGmailTarget').value.trim();
+      db.integrations.driveWebhookUrl = document.getElementById('igDriveUrl').value.trim();
+      db.integrations.telegramEnabled = document.getElementById('igTgOn').checked;
+      db.integrations.telegramBotToken = document.getElementById('igTgToken').value.trim();
+      db.integrations.telegramChatId = document.getElementById('igTgChatId').value.trim();
+      db.integrations.telegramDailyReport = document.getElementById('igTgDaily').checked;
+      db.integrations.telegramBillReminder = document.getElementById('igTgBill').checked;
+      db.integrations.telegramBalanceMonitor = document.getElementById('igTgBal').checked;
+      db.integrations.telegramQuickChat = document.getElementById('igTgChat').checked;
+      saveDB();
+      alert('Pengaturan integrasi tersimpan.');
+    }
+
+    async function testTelegramMessage() {
+      const token = document.getElementById('igTgToken')?.value.trim() || db.integrations.telegramBotToken;
+      const chatId = document.getElementById('igTgChatId')?.value.trim() || db.integrations.telegramChatId;
+      const totalBal = db.accounts.reduce((s, a) => s + a.balance, 0);
+      const msg = `📊 *Sayang Uang — Laporan & Saldo*\nSaldo Total: *${formatMoney(totalBal)}*\nTotal Transaksi: ${db.transactions.length}`;
+      if (!token || !chatId) {
+        return alert('Preview Pesan Telegram:\n\n' + msg.replace(/\*/g, '') + '\n\nIsi Bot Token & Chat ID lalu simpan untuk mengirim langsung via Telegram API.');
+      }
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chatId, text: msg, parse_mode: 'Markdown' })
+        });
+        const out = await res.json();
+        alert(out.ok ? 'Pesan ringkasan berhasil dikirim ke Telegram!' : 'Gagal kirim Telegram: ' + out.description);
+      } catch (err) {
+        alert('Error Telegram: ' + err.message);
+      }
+    }
+
+    async function syncDrivePush() {
+      const url = (document.getElementById('igDriveUrl')?.value || db.integrations.driveWebhookUrl || '').trim();
+      if (!url) return alert('Isi URL Google Apps Script Web App terlebih dahulu.');
+      db.integrations.driveWebhookUrl = url;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      try {
+        await fetch(url, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'save', payload: db, updatedAt: new Date().toISOString() })
+        });
+        alert('Data dikirim ke Google Drive / Sheets.');
+      } catch (err) {
+        alert('Gagal kirim: ' + err.message);
+      }
+    }
+    async function syncDrivePull() {
+      const url = (document.getElementById('igDriveUrl')?.value || db.integrations.driveWebhookUrl || '').trim();
       if (!url) return alert('Isi URL Google Apps Script Web App terlebih dahulu.');
       try {
         const res = await fetch(url);
         const data = await res.json();
         if (data && data.transactions && data.accounts) {
-          db = { ...structuredClone(DEFAULT_DB), ...data, workspace: { ...structuredClone(DEFAULT_DB.workspace), ...(data.workspace || {}), sheetsWebhookUrl: url } };
+          db = mergeWithDefault(data);
+          db.integrations.driveWebhookUrl = url;
           saveDB();
-          alert('Data berhasil ditarik dari Google Sheets.');
+          alert('Data berhasil ditarik dari Google Drive / Sheets.');
         } else {
-          alert('Format respon Google Sheets belum sesuai.');
+          alert('Format data di Sheets belum sesuai.');
         }
       } catch (err) {
-        alert('Gagal menarik data dari Google Sheets (pastikan Web App diset Anyone): ' + err.message);
+        alert('Gagal tarik data: ' + err.message);
       }
     }
 
-    function exportJSON() {
+    function exportTransactionsCSV() {
+      let csv = 'Tanggal,Tipe,Kategori,Nominal,Catatan\n';
+      db.transactions.forEach(t => {
+        csv += `${t.date},${t.type},"${t.category}",${t.amount},"${(t.note || '').replace(/,/g, ' ')}"\n`;
+      });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
-      a.download = `backup-montrack-${new Date().toISOString().slice(0, 10)}.json`;
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = `transaksi-sayang-uang-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
     }
-    function importJSON(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          db = JSON.parse(ev.target.result);
-          saveDB();
-          alert('Backup berhasil dipulihkan.');
-        } catch { alert('File tidak valid.'); }
-      };
-      r.readAsText(file);
+    function exportAccountsCSV() {
+      let csv = 'ID,Nama Akun,Tipe,Saldo\n';
+      db.accounts.forEach(a => {
+        csv += `${a.id},"${a.name}",${a.type},${a.balance}\n`;
+      });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = `daftar-akun-sayang-uang-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    }
+    function exportFullJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
+      a.download = `backup-sayang-uang-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+    function resetAllDataOnly() {
+      if (!confirm('Reset semua transaksi, akun, budget, simpanan, dan tracker?')) return;
+      const keepProfile = db.profile;
+      const keepPref = db.preferences;
+      const keepSec = db.security;
+      const keepInt = db.integrations;
+      db = structuredClone(DEFAULT_DB);
+      db.profile = keepProfile;
+      db.preferences = keepPref;
+      db.security = keepSec;
+      db.integrations = keepInt;
+      saveDB();
+      alert('Semua data keuangan telah direset.');
+    }
+    function deleteAccountPermanently() {
+      if (!confirm('Hapus akun & seluruh data Sayang Uang secara permanen dari perangkat ini?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(AUTH_KEY);
+      db = structuredClone(DEFAULT_DB);
+      isLoggedIn = false;
+      renderWorkspaceInfo();
+      renderView();
+      checkAuthScreen();
+      alert('Akun dan data telah dihapus permanen.');
     }
 
     function renderContactPage(el) {
       el.innerHTML = `
-        <div class="${cardClass()} space-y-3 max-w-xl text-xs">
-          <h3 class="text-sm font-bold">Contact & Bantuan Pengguna</h3>
-          <p class="text-slate-400 leading-relaxed">Sertakan kontak dukungan pembeli pada halaman ini agar pengguna produk di Lynk.id mudah menghubungi Anda jika butuh bantuan instalasi atau migrasi data.</p>
-          <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-[#131c2e]">
-            <p class="text-slate-400">Email Support</p>
-            <p class="font-bold mt-0.5">${db.workspace.contactEmail || 'support@domainanda.com'}</p>
+        <div class="${cardClass()} space-y-4 max-w-xl text-xs">
+          <div>
+            <h3 class="text-base font-bold">Contact Us — Sayang Uang</h3>
+            <p class="text-slate-400 mt-1 leading-relaxed">Kirim bantuan, pertanyaan, atau saran langsung ke email resmi <span class="font-bold text-blue-400">${SUPPORT_EMAIL}</span>.</p>
           </div>
+          <form onsubmit="sendContactEmail(event)" class="space-y-3">
+            <div>
+              <label class="text-slate-400">Jenis Pesan</label>
+              <select id="ctTopic" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700">
+                <option value="Bantuan">Bantuan</option>
+                <option value="Pertanyaan">Pertanyaan</option>
+                <option value="Saran">Saran</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-slate-400">Subjek</label>
+              <input type="text" id="ctSubject" required placeholder="Judul pesan Anda..." class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="text-slate-400">Pesan</label>
+              <textarea id="ctMessage" rows="4" required placeholder="Tuliskan detail bantuan, pertanyaan, atau saran..." class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700"></textarea>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Kirim ke ${SUPPORT_EMAIL}</button>
+              <button type="button" onclick="copyContactDraft()" class="bg-slate-200 dark:bg-slate-800 font-bold px-3.5 py-2.5 rounded-xl">Salin Draft & Email</button>
+            </div>
+          </form>
         </div>
       `;
     }
+    function buildContactMailto() {
+      const topic = document.getElementById('ctTopic').value;
+      const subj = document.getElementById('ctSubject').value.trim();
+      const msg = document.getElementById('ctMessage').value.trim();
+      const sender = `${db.profile.name || 'Pengguna'} (${db.profile.email || '-'})`;
+      const subject = encodeURIComponent(`[Sayang Uang - ${topic}] ${subj}`);
+      const body = encodeURIComponent(`Pengirim: ${sender}\n\n${msg}`);
+      return { url: `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`, plain: `Ke: ${SUPPORT_EMAIL}\nSubjek: [Sayang Uang - ${topic}] ${subj}\nPengirim: ${sender}\n\n${msg}` };
+    }
+    function sendContactEmail(e) {
+      e.preventDefault();
+      window.location.href = buildContactMailto().url;
+    }
+    function copyContactDraft() {
+      navigator.clipboard.writeText(buildContactMailto().plain);
+      alert(`Draft pesan dan email ${SUPPORT_EMAIL} berhasil disalin.`);
+    }
 
+    // Init
     applyTheme();
+    checkAuthScreen();
     renderWorkspaceInfo();
     renderNavActive();
     renderView();
