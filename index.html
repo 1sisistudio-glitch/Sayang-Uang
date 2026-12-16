@@ -28,7 +28,7 @@
     <p class="text-xs text-slate-400">Menghubungkan ke Cloud Sayang Uang...</p>
   </div>
 
-  <!-- Auth Screen (Login, Aktivasi Pembeli / Daftar & Lupa Sandi via Email) -->
+  <!-- Auth Screen (Khusus Pembeli Lynk.id: Login & Buat/Reset Sandi via Email) -->
   <div id="authScreen" class="fixed inset-0 z-50 hidden bg-[#070b14] flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-sm bg-[#0f172a] border border-slate-800 rounded-2xl p-6 space-y-5 text-white my-auto">
       <div class="flex items-center justify-between">
@@ -45,11 +45,6 @@
           <option value="ja">日本語</option>
           <option value="zh">中文</option>
         </select>
-      </div>
-
-      <div id="authTabs" class="grid grid-cols-2 gap-1.5 bg-[#070b14] p-1 rounded-xl text-xs font-bold">
-        <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-blue-600 text-white" data-i18n="login">Login</button>
-        <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-400" data-i18n="register">Aktivasi / Daftar</button>
       </div>
 
       <!-- Login Form -->
@@ -70,43 +65,26 @@
           <span data-i18n="remember30">Tetap masuk di perangkat ini</span>
         </label>
         <button type="submit" id="btnLoginSubmit" class="w-full bg-blue-600 hover:bg-blue-500 font-bold py-2.5 rounded-xl" data-i18n="signInBtn">Masuk ke Sayang Uang</button>
-        <p class="text-[11px] text-slate-400 text-center pt-1">
-          Baru beli lewat <span class="text-emerald-400 font-bold">Lynk.id</span>? Cek inbox/spam email Anda untuk link buat password, atau klik <b>Lupa / Buat Sandi?</b> di atas.
-        </p>
-      </form>
-
-      <!-- Register Form (Opsional: jika Anda membuka pendaftaran mandiri atau untuk admin) -->
-      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 text-xs hidden">
-        <div>
-          <label class="text-slate-400" data-i18n="fullName">Nama Lengkap</label>
-          <input type="text" id="regName" required placeholder="Nama Anda" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-slate-300 leading-relaxed">
+          Baru membeli akses lewat <span class="text-emerald-400 font-bold">Lynk.id</span>? Cek email Anda untuk tautan buat password, atau klik <button type="button" onclick="openForgotForm()" class="text-blue-400 font-bold underline">Lupa / Buat Sandi?</button> untuk mengirim ulang tautan aktivasi.
         </div>
-        <div>
-          <label class="text-slate-400" data-i18n="email">Email</label>
-          <input type="email" id="regEmail" required placeholder="email@anda.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
-        </div>
-        <div>
-          <label class="text-slate-400" data-i18n="password">Password (Min. 6 karakter)</label>
-          <input type="password" id="regPassword" required minlength="6" placeholder="Minimal 6 karakter" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
-        </div>
-        <button type="submit" id="btnRegSubmit" class="w-full bg-emerald-600 hover:bg-emerald-500 font-bold py-2.5 rounded-xl" data-i18n="createAccountBtn">Buat & Masuk Akun</button>
       </form>
 
       <!-- Forgot / Set Password via Firebase Email Link -->
       <div id="forgotBox" class="space-y-3 text-xs hidden">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-sm" data-i18n="resetTitle">Kirim Link Atur Sandi via Email</h3>
-          <button type="button" onclick="switchAuthTab('login')" class="text-slate-400 hover:text-white text-[11px]" data-i18n="backBtn">← Kembali</button>
+          <h3 class="font-bold text-sm" data-i18n="resetTitle">Buat / Atur Ulang Sandi</h3>
+          <button type="button" onclick="showLoginForm()" class="text-slate-400 hover:text-white text-[11px]" data-i18n="backBtn">← Kembali ke Login</button>
         </div>
         <p class="text-[11px] text-slate-400 leading-relaxed">
-          Masukkan email yang Anda gunakan saat membeli di Lynk.id. Sistem akan mengirimkan tautan resmi untuk membuat atau mengatur ulang password Anda.
+          Masukkan email yang Anda gunakan saat membeli di Lynk.id. Sistem akan mengirimkan tautan resmi ke inbox Anda untuk membuat atau mengganti password.
         </p>
         <form onsubmit="requestFirebasePasswordReset(event)" class="space-y-3">
           <div>
-            <label class="text-slate-400" data-i18n="registeredEmail">Email Terdaftar</label>
+            <label class="text-slate-400" data-i18n="registeredEmail">Email Pembelian</label>
             <input type="email" id="fpEmail" required placeholder="email@pembeli.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white" />
           </div>
-          <button type="submit" id="btnResetSubmit" class="w-full bg-blue-600 hover:bg-blue-500 font-bold py-2.5 rounded-xl" data-i18n="sendOtpBtn">Kirim Link Reset ke Email</button>
+          <button type="submit" id="btnResetSubmit" class="w-full bg-blue-600 hover:bg-blue-500 font-bold py-2.5 rounded-xl" data-i18n="sendOtpBtn">Kirim Link ke Email</button>
         </form>
         <div id="resetSentNotice" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px]"></div>
       </div>
@@ -377,10 +355,10 @@
         tr_checkin: 'Daily Check-in', tr_calendar: 'Kalender', tr_bills: 'Tagihan', tr_subs: 'Langganan & Rutin',
         suiteTag: 'Finance Suite', offlineBadge: 'Cloud Synced', installApp: 'Install App', txBtn: 'Transaksi',
         lockBtn: 'Lock', logoutBtn: 'Logout', authSubtitle: 'Cloud Sync & Multi-Device',
-        login: 'Login', register: 'Aktivasi / Daftar', email: 'Email Pembelian / Terdaftar', password: 'Password',
+        login: 'Login', email: 'Email Pembelian / Terdaftar', password: 'Password',
         forgotPassword: 'Lupa / Buat Sandi?', remember30: 'Tetap masuk di perangkat ini', signInBtn: 'Masuk ke Sayang Uang',
-        fullName: 'Nama Lengkap', createAccountBtn: 'Buat & Masuk Akun', resetTitle: 'Kirim Link Atur Sandi via Email',
-        backBtn: '← Kembali', registeredEmail: 'Email Terdaftar', sendOtpBtn: 'Kirim Link Reset ke Email',
+        fullName: 'Nama Lengkap', resetTitle: 'Buat / Atur Ulang Sandi',
+        backBtn: '← Kembali ke Login', registeredEmail: 'Email Pembelian', sendOtpBtn: 'Kirim Link ke Email',
         newPassword: 'Sandi Baru', lockedTitle: 'Sayang Uang Terkunci', lockedDesc: 'Masukkan PIN keamanan untuk membuka data', unlockBtn: 'Buka Kunci',
         cropPhotoTitle: 'Crop Foto Profil', cancelBtn: 'Batal', applyPhotoBtn: 'Terapkan Foto',
         modalTxTitle: 'Catat Transaksi', expense: 'Pengeluaran', income: 'Pemasukan', transfer: 'Transfer',
@@ -407,10 +385,10 @@
         tr_checkin: 'Daily Check-in', tr_calendar: 'Calendar', tr_bills: 'Bills', tr_subs: 'Subscriptions',
         suiteTag: 'Finance Suite', offlineBadge: 'Cloud Synced', installApp: 'Install App', txBtn: 'Transaction',
         lockBtn: 'Lock', logoutBtn: 'Logout', authSubtitle: 'Cloud Sync & Multi-Device',
-        login: 'Login', register: 'Activate / Register', email: 'Registered Email', password: 'Password',
+        login: 'Login', email: 'Registered Purchase Email', password: 'Password',
         forgotPassword: 'Forgot / Set Password?', remember30: 'Stay signed in on this device', signInBtn: 'Sign in to Sayang Uang',
-        fullName: 'Full Name', createAccountBtn: 'Create & Sign In', resetTitle: 'Send Password Reset Link',
-        backBtn: '← Back', registeredEmail: 'Registered Email', sendOtpBtn: 'Send Reset Link to Email',
+        fullName: 'Full Name', resetTitle: 'Set / Reset Password',
+        backBtn: '← Back to Login', registeredEmail: 'Purchase Email', sendOtpBtn: 'Send Link to Email',
         newPassword: 'New Password', lockedTitle: 'Sayang Uang Locked', lockedDesc: 'Enter security PIN to unlock data', unlockBtn: 'Unlock',
         cropPhotoTitle: 'Crop Profile Photo', cancelBtn: 'Cancel', applyPhotoBtn: 'Apply Photo',
         modalTxTitle: 'Record Transaction', expense: 'Expense', income: 'Income', transfer: 'Transfer',
@@ -437,10 +415,10 @@
         tr_checkin: '日次チェックイン', tr_calendar: 'カレンダー', tr_bills: '請求書', tr_subs: '定期・サブスク',
         suiteTag: 'ファイナンススイート', offlineBadge: 'クラウド同期', installApp: 'アプリインストール', txBtn: '取引追加',
         lockBtn: 'ロック', logoutBtn: 'ログアウト', authSubtitle: 'クラウド同期対応',
-        login: 'ログイン', register: '新規登録', email: 'メール', password: 'パスワード',
+        login: 'ログイン', email: '購入時のメールアドレス', password: 'パスワード',
         forgotPassword: 'パスワード設定・再発行', remember30: 'ログイン状態を維持', signInBtn: 'Sayang Uang にログイン',
-        fullName: '氏名', createAccountBtn: '作成してログイン', resetTitle: 'メールでパスワード設定リンク送信',
-        backBtn: '← 戻る', registeredEmail: '登録済みメール', sendOtpBtn: 'リセットリンクを送信',
+        fullName: '氏名', resetTitle: 'パスワード設定・再発行',
+        backBtn: '← ログインに戻る', registeredEmail: '購入時のメール', sendOtpBtn: 'メールにリンクを送信',
         newPassword: '新しいパスワード', lockedTitle: 'ロック中', lockedDesc: 'PINを入力してロックを解除', unlockBtn: '解除',
         cropPhotoTitle: 'プロフィール写真を切り抜き', cancelBtn: 'キャンセル', applyPhotoBtn: '適用',
         modalTxTitle: '取引を記録', expense: '支出', income: '収入', transfer: '振替',
@@ -467,10 +445,10 @@
         tr_checkin: '每日打卡', tr_calendar: '日历', tr_bills: '账单', tr_subs: '订阅与固定支出',
         suiteTag: '财务套件', offlineBadge: '云端同步', installApp: '安装应用', txBtn: '记一笔',
         lockBtn: '锁定', logoutBtn: '退出登录', authSubtitle: '多设备云端同步',
-        login: '登录', register: '激活 / 注册', email: '购买邮箱', password: '密码',
+        login: '登录', email: '购买时填写的邮箱', password: '密码',
         forgotPassword: '忘记 / 设置密码？', remember30: '保持登录状态', signInBtn: '登录 Sayang Uang',
-        fullName: '姓名', createAccountBtn: '创建并登录', resetTitle: '发送密码重置链接',
-        backBtn: '← 返回', registeredEmail: '已注册邮箱', sendOtpBtn: '发送重置链接到邮箱',
+        fullName: '姓名', resetTitle: '设置 / 重置密码',
+        backBtn: '← 返回登录', registeredEmail: '购买邮箱', sendOtpBtn: '发送链接到邮箱',
         newPassword: '新密码', lockedTitle: '已锁定', lockedDesc: '请输入安全 PIN 码解锁', unlockBtn: '解锁',
         cropPhotoTitle: '裁剪头像', cancelBtn: '取消', applyPhotoBtn: '应用头像',
         modalTxTitle: '记录交易', expense: '支出', income: '收入', transfer: '转账',
@@ -641,6 +619,7 @@
           unsubscribeUserDoc = null;
         }
         if (loader) loader.classList.add('hidden');
+        showLoginForm();
         authScreen.classList.remove('hidden');
         return;
       }
@@ -718,21 +697,13 @@
       applyTranslations();
     }
 
-    function switchAuthTab(tab) {
-      const isLogin = tab === 'login';
-      const isReg = tab === 'register';
-      document.getElementById('authTabs').classList.remove('hidden');
-      document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-      document.getElementById('registerForm').classList.toggle('hidden', !isReg);
+    function showLoginForm() {
+      document.getElementById('loginForm').classList.remove('hidden');
       document.getElementById('forgotBox').classList.add('hidden');
-      document.getElementById('tabLogin').className = 'py-2 rounded-lg ' + (isLogin ? 'bg-blue-600 text-white' : 'text-slate-400');
-      document.getElementById('tabRegister').className = 'py-2 rounded-lg ' + (isReg ? 'bg-emerald-600 text-white' : 'text-slate-400');
     }
 
     function openForgotForm() {
-      document.getElementById('authTabs').classList.add('hidden');
       document.getElementById('loginForm').classList.add('hidden');
-      document.getElementById('registerForm').classList.add('hidden');
       document.getElementById('forgotBox').classList.remove('hidden');
       document.getElementById('resetSentNotice').classList.add('hidden');
       document.getElementById('fpEmail').value = document.getElementById('loginEmail').value || '';
@@ -751,7 +722,7 @@
         notice.classList.remove('hidden');
         notice.innerHTML = `✅ Link atur password telah dikirim ke <b>${email}</b>. Silakan cek kotak masuk (Inbox) atau folder Spam/Promosi email Anda.`;
       } catch (err) {
-        alert('Gagal mengirim link reset: ' + err.message);
+        alert('Gagal mengirim link: Pastikan email tersebut sudah terdaftar dari pembelian Lynk.id.\n(' + err.message + ')');
       } finally {
         btn.disabled = false;
         btn.innerText = t('sendOtpBtn');
@@ -772,38 +743,10 @@
         await fbAuth.setPersistence(persistence);
         await fbAuth.signInWithEmailAndPassword(em, pw);
       } catch (err) {
-        alert('Login gagal: Pastikan email sudah aktif dan password benar.\n(' + err.message + ')');
+        alert('Login gagal: Pastikan email pembelian Anda sudah dibuatkan password via link email dan sandi benar.\n(' + err.message + ')');
       } finally {
         btn.disabled = false;
         btn.innerText = t('signInBtn');
-      }
-    }
-
-    async function handleRegister(e) {
-      e.preventDefault();
-      const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const password = document.getElementById('regPassword').value;
-      const btn = document.getElementById('btnRegSubmit');
-      btn.disabled = true;
-      btn.innerText = 'Membuat akun...';
-
-      try {
-        const cred = await fbAuth.createUserWithEmailAndPassword(email, password);
-        await cred.user.updateProfile({ displayName: name });
-        const initData = mergeWithDefault({
-          profile: { name, email, photo: '' }
-        });
-        await fbDb.collection('users').doc(cred.user.uid).set({
-          ...initData,
-          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-      } catch (err) {
-        alert('Pendaftaran gagal: ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerText = t('createAccountBtn');
       }
     }
 
