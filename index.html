@@ -22,7 +22,13 @@
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-[#070b14] dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- Auth Screen (Login, Register & Lupa Sandi) -->
+  <!-- Loading Overlay saat cek sesi Firebase -->
+  <div id="bootLoader" class="fixed inset-0 z-[60] bg-[#070b14] flex flex-col items-center justify-center gap-3 text-white">
+    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center font-extrabold text-lg animate-pulse">S</div>
+    <p class="text-xs text-slate-400">Menghubungkan ke Cloud Sayang Uang...</p>
+  </div>
+
+  <!-- Auth Screen (Login, Aktivasi Pembeli / Daftar & Lupa Sandi via Email) -->
   <div id="authScreen" class="fixed inset-0 z-50 hidden bg-[#070b14] flex items-center justify-center p-4 overflow-y-auto">
     <div class="w-full max-w-sm bg-[#0f172a] border border-slate-800 rounded-2xl p-6 space-y-5 text-white my-auto">
       <div class="flex items-center justify-between">
@@ -30,7 +36,7 @@
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center font-extrabold text-base">S</div>
           <div>
             <h2 class="text-base font-extrabold tracking-tight">Sayang Uang</h2>
-            <p class="text-[11px] text-slate-400" data-i18n="authSubtitle">Masuk atau buat akun lokal</p>
+            <p class="text-[11px] text-slate-400" data-i18n="authSubtitle">Cloud Sync & Multi-Device</p>
           </div>
         </div>
         <select onchange="changeLanguage(this.value)" class="lang-select bg-[#070b14] border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-bold">
@@ -43,30 +49,33 @@
 
       <div id="authTabs" class="grid grid-cols-2 gap-1.5 bg-[#070b14] p-1 rounded-xl text-xs font-bold">
         <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg bg-blue-600 text-white" data-i18n="login">Login</button>
-        <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-400" data-i18n="register">Daftar Akun</button>
+        <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-slate-400" data-i18n="register">Aktivasi / Daftar</button>
       </div>
 
       <!-- Login Form -->
       <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3 text-xs">
         <div>
-          <label class="text-slate-400" data-i18n="email">Email</label>
-          <input type="email" id="loginEmail" required class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
+          <label class="text-slate-400" data-i18n="email">Email Pembelian / Terdaftar</label>
+          <input type="email" id="loginEmail" required placeholder="email@anda.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
         </div>
         <div>
           <div class="flex items-center justify-between">
             <label class="text-slate-400" data-i18n="password">Password</label>
-            <button type="button" onclick="openForgotForm()" class="text-[11px] text-blue-400 hover:underline" data-i18n="forgotPassword">Lupa Sandi?</button>
+            <button type="button" onclick="openForgotForm()" class="text-[11px] text-blue-400 hover:underline" data-i18n="forgotPassword">Lupa / Buat Sandi?</button>
           </div>
           <input type="password" id="loginPassword" required class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
         </div>
         <label class="flex items-center gap-2 text-slate-300 cursor-pointer pt-0.5">
           <input type="checkbox" id="remember30Days" checked class="w-4 h-4 accent-blue-600 rounded" />
-          <span data-i18n="remember30">Ingat dalam 30 hari</span>
+          <span data-i18n="remember30">Tetap masuk di perangkat ini</span>
         </label>
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 font-bold py-2.5 rounded-xl" data-i18n="signInBtn">Masuk ke Sayang Uang</button>
+        <button type="submit" id="btnLoginSubmit" class="w-full bg-blue-600 hover:bg-blue-500 font-bold py-2.5 rounded-xl" data-i18n="signInBtn">Masuk ke Sayang Uang</button>
+        <p class="text-[11px] text-slate-400 text-center pt-1">
+          Baru beli lewat <span class="text-emerald-400 font-bold">Lynk.id</span>? Cek inbox/spam email Anda untuk link buat password, atau klik <b>Lupa / Buat Sandi?</b> di atas.
+        </p>
       </form>
 
-      <!-- Register Form -->
+      <!-- Register Form (Opsional: jika Anda membuka pendaftaran mandiri atau untuk admin) -->
       <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 text-xs hidden">
         <div>
           <label class="text-slate-400" data-i18n="fullName">Nama Lengkap</label>
@@ -77,43 +86,29 @@
           <input type="email" id="regEmail" required placeholder="email@anda.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
         </div>
         <div>
-          <label class="text-slate-400" data-i18n="password">Password</label>
-          <input type="password" id="regPassword" required minlength="4" placeholder="Minimal 4 karakter" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
+          <label class="text-slate-400" data-i18n="password">Password (Min. 6 karakter)</label>
+          <input type="password" id="regPassword" required minlength="6" placeholder="Minimal 6 karakter" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white focus:outline-none focus:border-blue-500" />
         </div>
-        <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
-          <input type="checkbox" id="regRemember30" checked class="w-4 h-4 accent-blue-600 rounded" />
-          <span data-i18n="remember30">Ingat dalam 30 hari</span>
-        </label>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 font-bold py-2.5 rounded-xl" data-i18n="createAccountBtn">Buat & Masuk Akun</button>
+        <button type="submit" id="btnRegSubmit" class="w-full bg-emerald-600 hover:bg-emerald-500 font-bold py-2.5 rounded-xl" data-i18n="createAccountBtn">Buat & Masuk Akun</button>
       </form>
 
-      <!-- Forgot Password Form -->
+      <!-- Forgot / Set Password via Firebase Email Link -->
       <div id="forgotBox" class="space-y-3 text-xs hidden">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-sm" data-i18n="resetTitle">Reset Sandi via Email</h3>
+          <h3 class="font-bold text-sm" data-i18n="resetTitle">Kirim Link Atur Sandi via Email</h3>
           <button type="button" onclick="switchAuthTab('login')" class="text-slate-400 hover:text-white text-[11px]" data-i18n="backBtn">← Kembali</button>
         </div>
-
-        <form id="stepRequestOtpForm" onsubmit="requestResetOtp(event)" class="space-y-3">
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Masukkan email yang Anda gunakan saat membeli di Lynk.id. Sistem akan mengirimkan tautan resmi untuk membuat atau mengatur ulang password Anda.
+        </p>
+        <form onsubmit="requestFirebasePasswordReset(event)" class="space-y-3">
           <div>
             <label class="text-slate-400" data-i18n="registeredEmail">Email Terdaftar</label>
-            <input type="email" id="fpEmail" required class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white" />
+            <input type="email" id="fpEmail" required placeholder="email@pembeli.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white" />
           </div>
-          <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 font-bold py-2.5 rounded-xl" data-i18n="sendOtpBtn">Kirim Kode Verifikasi</button>
+          <button type="submit" id="btnResetSubmit" class="w-full bg-blue-600 hover:bg-blue-500 font-bold py-2.5 rounded-xl" data-i18n="sendOtpBtn">Kirim Link Reset ke Email</button>
         </form>
-
-        <form id="stepVerifyResetForm" onsubmit="confirmResetPassword(event)" class="space-y-3 hidden">
-          <div id="otpNoticeBox" class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 text-blue-300 text-[11px]"></div>
-          <div>
-            <label class="text-slate-400" data-i18n="otpLabel">Kode Verifikasi (6 Digit)</label>
-            <input type="text" id="fpOtpInput" required maxlength="6" placeholder="123456" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white font-bold tracking-widest" />
-          </div>
-          <div>
-            <label class="text-slate-400" data-i18n="newPassword">Sandi Baru</label>
-            <input type="password" id="fpNewPassword" required minlength="4" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-[#070b14] border border-slate-700 text-white" />
-          </div>
-          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 font-bold py-2.5 rounded-xl" data-i18n="saveNewPassBtn">Simpan Sandi Baru</button>
-        </form>
+        <div id="resetSentNotice" class="hidden p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px]"></div>
       </div>
     </div>
   </div>
@@ -187,8 +182,8 @@
         <div class="bg-slate-100 dark:bg-[#131c2e] border border-slate-200/70 dark:border-slate-800 rounded-2xl p-3 flex items-center gap-3">
           <div id="workspaceAvatar" class="w-9 h-9 rounded-full bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 overflow-hidden">S</div>
           <div class="min-w-0 flex-1">
-            <p id="workspaceNameDisplay" class="text-xs font-bold truncate">Fatchiatussalam</p>
-            <p id="workspacePlanDisplay" class="text-[10px] text-slate-400 truncate">1sisistudio@gmail.com</p>
+            <p id="workspaceNameDisplay" class="text-xs font-bold truncate">Pengguna</p>
+            <p id="workspacePlanDisplay" class="text-[10px] text-slate-400 truncate">-</p>
           </div>
         </div>
 
@@ -268,7 +263,7 @@
       <div class="hidden lg:flex items-center justify-between px-7 py-4 border-b border-slate-200 dark:border-slate-800/70 bg-white/60 dark:bg-[#070b14]/80 backdrop-blur sticky top-0 z-20">
         <div class="flex items-center gap-3">
           <h1 id="pageTitle" class="text-xl font-extrabold tracking-tight">Dashboard</h1>
-          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400" data-i18n="offlineBadge">Offline Ready</span>
+          <span id="syncStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">Cloud Synced</span>
         </div>
         <div class="flex items-center gap-2.5">
           <select onchange="changeLanguage(this.value)" class="lang-select bg-slate-100 dark:bg-[#131c2e] border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs font-bold">
@@ -339,11 +334,37 @@
     </div>
   </div>
 
+  <!-- Firebase SDKs (Compat v10 untuk single-file HTML) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
   <script>
-    const STORAGE_KEY = 'sayang_uang_suite_v3';
-    const SESSION_KEY = 'sayang_uang_session_v3';
+    // =========================================================================
+    // 1. GANTI DENGAN KONFIGURASI PROYEK FIREBASE BARU ANDA (SAYANG UANG)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "PASTE_API_KEY_ANDA",
+      authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+      projectId: "PASTE_PROJECT_ID",
+      storageBucket: "PASTE_PROJECT_ID.appspot.com",
+      messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+      appId: "PASTE_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const fbAuth = firebase.auth();
+    const fbDb = firebase.firestore();
+
+    // Aktifkan cache offline Firestore agar tetap bisa dipakai saat offline (PWA)
+    fbDb.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+
+    let currentUid = null;
+    let unsubscribeUserDoc = null;
+    let isRemoteSyncing = false;
+
+    const STORAGE_PREFIX = 'sayang_uang_cloud_cache_';
     const SUPPORT_EMAIL = '1sisistudio@gmail.com';
-    const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
     const I18N = {
       id: {
@@ -354,14 +375,13 @@
         tool_emergency: 'Dana Darurat', tool_kpr: 'Kalkulator KPR', tool_debt: 'Pelunasan Utang',
         tool_fire: 'Kalkulator FIRE', tool_compound: 'Compound Interest',
         tr_checkin: 'Daily Check-in', tr_calendar: 'Kalender', tr_bills: 'Tagihan', tr_subs: 'Langganan & Rutin',
-        suiteTag: 'Finance Suite', offlineBadge: 'Offline Ready', installApp: 'Install App', txBtn: 'Transaksi',
-        lockBtn: 'Lock', logoutBtn: 'Logout', authSubtitle: 'Masuk atau buat akun lokal',
-        login: 'Login', register: 'Daftar Akun', email: 'Email', password: 'Password',
-        forgotPassword: 'Lupa Sandi?', remember30: 'Ingat dalam 30 hari', signInBtn: 'Masuk ke Sayang Uang',
-        fullName: 'Nama Lengkap', createAccountBtn: 'Buat & Masuk Akun', resetTitle: 'Reset Sandi via Email',
-        backBtn: '← Kembali', registeredEmail: 'Email Terdaftar', sendOtpBtn: 'Kirim Kode Verifikasi',
-        otpLabel: 'Kode Verifikasi (6 Digit)', newPassword: 'Sandi Baru', saveNewPassBtn: 'Simpan Sandi Baru',
-        lockedTitle: 'Sayang Uang Terkunci', lockedDesc: 'Masukkan PIN keamanan untuk membuka data', unlockBtn: 'Buka Kunci',
+        suiteTag: 'Finance Suite', offlineBadge: 'Cloud Synced', installApp: 'Install App', txBtn: 'Transaksi',
+        lockBtn: 'Lock', logoutBtn: 'Logout', authSubtitle: 'Cloud Sync & Multi-Device',
+        login: 'Login', register: 'Aktivasi / Daftar', email: 'Email Pembelian / Terdaftar', password: 'Password',
+        forgotPassword: 'Lupa / Buat Sandi?', remember30: 'Tetap masuk di perangkat ini', signInBtn: 'Masuk ke Sayang Uang',
+        fullName: 'Nama Lengkap', createAccountBtn: 'Buat & Masuk Akun', resetTitle: 'Kirim Link Atur Sandi via Email',
+        backBtn: '← Kembali', registeredEmail: 'Email Terdaftar', sendOtpBtn: 'Kirim Link Reset ke Email',
+        newPassword: 'Sandi Baru', lockedTitle: 'Sayang Uang Terkunci', lockedDesc: 'Masukkan PIN keamanan untuk membuka data', unlockBtn: 'Buka Kunci',
         cropPhotoTitle: 'Crop Foto Profil', cancelBtn: 'Batal', applyPhotoBtn: 'Terapkan Foto',
         modalTxTitle: 'Catat Transaksi', expense: 'Pengeluaran', income: 'Pemasukan', transfer: 'Transfer',
         amount: 'Nominal', accountWallet: 'Akun / Dompet', category: 'Kategori', toAccount: 'Ke Akun Tujuan',
@@ -385,14 +405,13 @@
         tool_emergency: 'Emergency Fund', tool_kpr: 'Mortgage / KPR', tool_debt: 'Debt Payoff',
         tool_fire: 'FIRE Calculator', tool_compound: 'Compound Interest',
         tr_checkin: 'Daily Check-in', tr_calendar: 'Calendar', tr_bills: 'Bills', tr_subs: 'Subscriptions',
-        suiteTag: 'Finance Suite', offlineBadge: 'Offline Ready', installApp: 'Install App', txBtn: 'Transaction',
-        lockBtn: 'Lock', logoutBtn: 'Logout', authSubtitle: 'Sign in or create a local account',
-        login: 'Login', register: 'Register', email: 'Email', password: 'Password',
-        forgotPassword: 'Forgot Password?', remember30: 'Remember for 30 days', signInBtn: 'Sign in to Sayang Uang',
-        fullName: 'Full Name', createAccountBtn: 'Create & Sign In', resetTitle: 'Reset Password via Email',
-        backBtn: '← Back', registeredEmail: 'Registered Email', sendOtpBtn: 'Send Verification Code',
-        otpLabel: 'Verification Code (6 Digits)', newPassword: 'New Password', saveNewPassBtn: 'Save New Password',
-        lockedTitle: 'Sayang Uang Locked', lockedDesc: 'Enter security PIN to unlock data', unlockBtn: 'Unlock',
+        suiteTag: 'Finance Suite', offlineBadge: 'Cloud Synced', installApp: 'Install App', txBtn: 'Transaction',
+        lockBtn: 'Lock', logoutBtn: 'Logout', authSubtitle: 'Cloud Sync & Multi-Device',
+        login: 'Login', register: 'Activate / Register', email: 'Registered Email', password: 'Password',
+        forgotPassword: 'Forgot / Set Password?', remember30: 'Stay signed in on this device', signInBtn: 'Sign in to Sayang Uang',
+        fullName: 'Full Name', createAccountBtn: 'Create & Sign In', resetTitle: 'Send Password Reset Link',
+        backBtn: '← Back', registeredEmail: 'Registered Email', sendOtpBtn: 'Send Reset Link to Email',
+        newPassword: 'New Password', lockedTitle: 'Sayang Uang Locked', lockedDesc: 'Enter security PIN to unlock data', unlockBtn: 'Unlock',
         cropPhotoTitle: 'Crop Profile Photo', cancelBtn: 'Cancel', applyPhotoBtn: 'Apply Photo',
         modalTxTitle: 'Record Transaction', expense: 'Expense', income: 'Income', transfer: 'Transfer',
         amount: 'Amount', accountWallet: 'Account / Wallet', category: 'Category', toAccount: 'To Account',
@@ -416,14 +435,13 @@
         tool_emergency: '緊急資金', tool_kpr: '住宅ローン計算', tool_debt: '借金完済計算',
         tool_fire: 'FIRE計算機', tool_compound: '複利計算',
         tr_checkin: '日次チェックイン', tr_calendar: 'カレンダー', tr_bills: '請求書', tr_subs: '定期・サブスク',
-        suiteTag: 'ファイナンススイート', offlineBadge: 'オフライン対応', installApp: 'アプリ 설치', txBtn: '取引追加',
-        lockBtn: 'ロック', logoutBtn: 'ログアウト', authSubtitle: 'ログインまたはアカウント作成',
+        suiteTag: 'ファイナンススイート', offlineBadge: 'クラウド同期', installApp: 'アプリインストール', txBtn: '取引追加',
+        lockBtn: 'ロック', logoutBtn: 'ログアウト', authSubtitle: 'クラウド同期対応',
         login: 'ログイン', register: '新規登録', email: 'メール', password: 'パスワード',
-        forgotPassword: 'パスワードをお忘れですか？', remember30: '30日間ログインを維持', signInBtn: 'Sayang Uang にログイン',
-        fullName: '氏名', createAccountBtn: '作成してログイン', resetTitle: 'メールでパスワードをリセット',
-        backBtn: '← 戻る', registeredEmail: '登録済みメール', sendOtpBtn: '認証コードを送信',
-        otpLabel: '認証コード（6桁）', newPassword: '新しいパスワード', saveNewPassBtn: '新しいパスワードを保存',
-        lockedTitle: 'ロック中', lockedDesc: 'PINを入力してロックを解除', unlockBtn: '解除',
+        forgotPassword: 'パスワード設定・再発行', remember30: 'ログイン状態を維持', signInBtn: 'Sayang Uang にログイン',
+        fullName: '氏名', createAccountBtn: '作成してログイン', resetTitle: 'メールでパスワード設定リンク送信',
+        backBtn: '← 戻る', registeredEmail: '登録済みメール', sendOtpBtn: 'リセットリンクを送信',
+        newPassword: '新しいパスワード', lockedTitle: 'ロック中', lockedDesc: 'PINを入力してロックを解除', unlockBtn: '解除',
         cropPhotoTitle: 'プロフィール写真を切り抜き', cancelBtn: 'キャンセル', applyPhotoBtn: '適用',
         modalTxTitle: '取引を記録', expense: '支出', income: '収入', transfer: '振替',
         amount: '金額', accountWallet: '口座・財布', category: 'カテゴリ', toAccount: '振替先口座',
@@ -447,14 +465,13 @@
         tool_emergency: '应急基金', tool_kpr: '房贷计算器', tool_debt: '还债计算器',
         tool_fire: 'FIRE 计算器', tool_compound: '复利计算器',
         tr_checkin: '每日打卡', tr_calendar: '日历', tr_bills: '账单', tr_subs: '订阅与固定支出',
-        suiteTag: '财务套件', offlineBadge: '支持离线', installApp: '安装应用', txBtn: '记一笔',
-        lockBtn: '锁定', logoutBtn: '退出登录', authSubtitle: '登录或创建本地账户',
-        login: '登录', register: '注册', email: '邮箱', password: '密码',
-        forgotPassword: '忘记密码？', remember30: '30天内记住登录', signInBtn: '登录 Sayang Uang',
-        fullName: '姓名', createAccountBtn: '创建并登录', resetTitle: '通过邮箱重置密码',
-        backBtn: '← 返回', registeredEmail: '已注册邮箱', sendOtpBtn: '发送验证码',
-        otpLabel: '验证码（6位）', newPassword: '新密码', saveNewPassBtn: '保存新密码',
-        lockedTitle: '已锁定', lockedDesc: '请输入安全 PIN 码解锁', unlockBtn: '解锁',
+        suiteTag: '财务套件', offlineBadge: '云端同步', installApp: '安装应用', txBtn: '记一笔',
+        lockBtn: '锁定', logoutBtn: '退出登录', authSubtitle: '多设备云端同步',
+        login: '登录', register: '激活 / 注册', email: '购买邮箱', password: '密码',
+        forgotPassword: '忘记 / 设置密码？', remember30: '保持登录状态', signInBtn: '登录 Sayang Uang',
+        fullName: '姓名', createAccountBtn: '创建并登录', resetTitle: '发送密码重置链接',
+        backBtn: '← 返回', registeredEmail: '已注册邮箱', sendOtpBtn: '发送重置链接到邮箱',
+        newPassword: '新密码', lockedTitle: '已锁定', lockedDesc: '请输入安全 PIN 码解锁', unlockBtn: '解锁',
         cropPhotoTitle: '裁剪头像', cancelBtn: '取消', applyPhotoBtn: '应用头像',
         modalTxTitle: '记录交易', expense: '支出', income: '收入', transfer: '转账',
         amount: '金额', accountWallet: '账户 / 钱包', category: '分类', toAccount: '转入账户',
@@ -502,14 +519,10 @@
     };
 
     const DEFAULT_DB = {
-      users: [
-        { name: 'Fatchiatussalam', email: '1sisistudio@gmail.com', password: 'admin' }
-      ],
       profile: {
         photo: '',
-        name: 'Fatchiatussalam',
-        email: '1sisistudio@gmail.com',
-        password: 'admin'
+        name: 'Pengguna Sayang Uang',
+        email: ''
       },
       preferences: {
         timezone: 'Asia/Jakarta',
@@ -520,9 +533,7 @@
       },
       security: {
         pin: '',
-        sessions: [
-          { id: 'ses_1', device: 'Browser Perangkat Ini', lastActive: 'Aktif Sekarang' }
-        ]
+        sessions: []
       },
       integrations: {
         gmailEnabled: false,
@@ -537,7 +548,8 @@
         telegramQuickChat: true
       },
       workspace: {
-        affiliateCode: 'SAYANGUANG10'
+        affiliateCode: 'SAYANGUANG10',
+        plan: 'Lifetime License (Lynk.id)'
       },
       accounts: [
         { id: 'a1', name: 'Kas Tunai', type: 'kas', balance: 0 },
@@ -559,20 +571,10 @@
     function mergeWithDefault(raw) {
       const base = structuredClone(DEFAULT_DB);
       if (!raw) return base;
-      const mergedUsers = Array.isArray(raw.users) && raw.users.length > 0 ? raw.users : base.users;
-      const mergedProfile = { ...base.profile, ...(raw.profile || {}) };
-      if (mergedProfile.email && !mergedUsers.some(u => u.email.toLowerCase() === mergedProfile.email.toLowerCase())) {
-        mergedUsers.push({
-          name: mergedProfile.name || 'User',
-          email: mergedProfile.email.toLowerCase(),
-          password: mergedProfile.password || 'admin'
-        });
-      }
       return {
         ...base,
         ...raw,
-        users: mergedUsers,
-        profile: mergedProfile,
+        profile: { ...base.profile, ...(raw.profile || {}) },
         preferences: { ...base.preferences, ...(raw.preferences || {}) },
         security: { ...base.security, ...(raw.security || {}) },
         integrations: { ...base.integrations, ...(raw.integrations || {}) },
@@ -582,7 +584,7 @@
       };
     }
 
-    let db = mergeWithDefault(JSON.parse(localStorage.getItem(STORAGE_KEY)));
+    let db = structuredClone(DEFAULT_DB);
     let currentRoute = 'dashboard';
     let currentTrackerTab = 'checkin';
     let currentSettingsTab = 'profil';
@@ -597,9 +599,102 @@
     let reportExpChart = null;
     let reportIncChart = null;
     let cropperInstance = null;
-    let pendingResetOtp = '';
-    let pendingResetEmail = '';
     let deferredPrompt = null;
+
+    function updateSyncBadge(statusText, isBusy = false) {
+      const badge = document.getElementById('syncStatusBadge');
+      if (!badge) return;
+      badge.innerText = statusText;
+      badge.className = isBusy
+        ? 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-400'
+        : 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400';
+    }
+
+    function saveDB() {
+      if (!currentUid) return;
+      localStorage.setItem(STORAGE_PREFIX + currentUid, JSON.stringify(db));
+      if (isRemoteSyncing) return;
+      updateSyncBadge('Syncing...', true);
+      fbDb.collection('users').doc(currentUid).set(
+        {
+          ...db,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        },
+        { merge: true }
+      )
+      .then(() => updateSyncBadge('Cloud Synced', false))
+      .catch(err => {
+        console.error('Firestore save error:', err);
+        updateSyncBadge('Offline Cache', true);
+      });
+    }
+
+    // Listener Autentikasi Real-Time Firebase
+    fbAuth.onAuthStateChanged(async (user) => {
+      const loader = document.getElementById('bootLoader');
+      const authScreen = document.getElementById('authScreen');
+
+      if (!user) {
+        currentUid = null;
+        if (unsubscribeUserDoc) {
+          unsubscribeUserDoc();
+          unsubscribeUserDoc = null;
+        }
+        if (loader) loader.classList.add('hidden');
+        authScreen.classList.remove('hidden');
+        return;
+      }
+
+      currentUid = user.uid;
+      authScreen.classList.add('hidden');
+
+      // Muat cache lokal dulu agar instan
+      const cached = localStorage.getItem(STORAGE_PREFIX + currentUid);
+      if (cached) {
+        db = mergeWithDefault(JSON.parse(cached));
+      } else {
+        db = structuredClone(DEFAULT_DB);
+      }
+
+      if (!db.profile.email) db.profile.email = user.email || '';
+      if ((!db.profile.name || db.profile.name === 'Pengguna Sayang Uang') && user.displayName) {
+        db.profile.name = user.displayName;
+      } else if (!db.profile.name || db.profile.name === 'Pengguna Sayang Uang') {
+        db.profile.name = (user.email || 'Pengguna').split('@')[0];
+      }
+
+      renderWorkspaceInfo();
+      applyTranslations();
+      if (loader) loader.classList.add('hidden');
+
+      // Dengarkan perubahan dokumen user secara real-time di Firestore
+      if (unsubscribeUserDoc) unsubscribeUserDoc();
+      unsubscribeUserDoc = fbDb.collection('users').doc(currentUid).onSnapshot(async (snap) => {
+        if (!snap.exists) {
+          // Dokumen pertama kali dibuat saat pembeli baru login pertama kali
+          await fbDb.collection('users').doc(currentUid).set({
+            ...db,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          return;
+        }
+        isRemoteSyncing = true;
+        const remoteData = snap.data();
+        delete remoteData.updatedAt;
+        delete remoteData.createdAt;
+        db = mergeWithDefault(remoteData);
+        if (!db.profile.email) db.profile.email = user.email || '';
+        localStorage.setItem(STORAGE_PREFIX + currentUid, JSON.stringify(db));
+        renderWorkspaceInfo();
+        applyTranslations();
+        updateSyncBadge('Cloud Synced', false);
+        isRemoteSyncing = false;
+      }, (err) => {
+        console.error('Snapshot error:', err);
+        updateSyncBadge('Offline Mode', true);
+      });
+    });
 
     function t(key) {
       const lang = db.preferences?.lang || 'id';
@@ -623,48 +718,6 @@
       applyTranslations();
     }
 
-    // Session & Auth
-    function isSessionValid() {
-      const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
-      if (!raw) return false;
-      try {
-        const s = JSON.parse(raw);
-        if (!s.loggedIn) return false;
-        if (s.expiresAt && Date.now() > s.expiresAt) {
-          localStorage.removeItem(SESSION_KEY);
-          sessionStorage.removeItem(SESSION_KEY);
-          return false;
-        }
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    function setSession(remember30, email) {
-      const payload = {
-        loggedIn: true,
-        email: (email || db.profile.email || '').toLowerCase(),
-        remember30: Boolean(remember30),
-        expiresAt: remember30 ? Date.now() + THIRTY_DAYS_MS : null
-      };
-      localStorage.removeItem(SESSION_KEY);
-      sessionStorage.removeItem(SESSION_KEY);
-      if (remember30) {
-        localStorage.setItem(SESSION_KEY, JSON.stringify(payload));
-      } else {
-        sessionStorage.setItem(SESSION_KEY, JSON.stringify(payload));
-      }
-    }
-
-    function checkAuthScreen() {
-      const valid = isSessionValid();
-      document.getElementById('authScreen').classList.toggle('hidden', valid);
-      if (!valid) {
-        document.getElementById('loginEmail').value = db.profile.email || '';
-      }
-    }
-
     function switchAuthTab(tab) {
       const isLogin = tab === 'login';
       const isReg = tab === 'register';
@@ -681,100 +734,82 @@
       document.getElementById('loginForm').classList.add('hidden');
       document.getElementById('registerForm').classList.add('hidden');
       document.getElementById('forgotBox').classList.remove('hidden');
-      document.getElementById('stepRequestOtpForm').classList.remove('hidden');
-      document.getElementById('stepVerifyResetForm').classList.add('hidden');
-      document.getElementById('fpEmail').value = db.profile.email || '';
+      document.getElementById('resetSentNotice').classList.add('hidden');
+      document.getElementById('fpEmail').value = document.getElementById('loginEmail').value || '';
     }
 
-    function requestResetOtp(e) {
+    // Kirim Link Reset / Buat Password Asli via Firebase Authentication Email
+    async function requestFirebasePasswordReset(e) {
       e.preventDefault();
-      const inputEmail = document.getElementById('fpEmail').value.trim().toLowerCase();
-      const found = db.users.find(u => u.email.toLowerCase() === inputEmail);
-      if (!found) {
-        return alert('Email tidak ditemukan pada daftar akun.');
+      const email = document.getElementById('fpEmail').value.trim().toLowerCase();
+      const btn = document.getElementById('btnResetSubmit');
+      btn.disabled = true;
+      btn.innerText = 'Mengirim link...';
+      try {
+        await fbAuth.sendPasswordResetEmail(email);
+        const notice = document.getElementById('resetSentNotice');
+        notice.classList.remove('hidden');
+        notice.innerHTML = `✅ Link atur password telah dikirim ke <b>${email}</b>. Silakan cek kotak masuk (Inbox) atau folder Spam/Promosi email Anda.`;
+      } catch (err) {
+        alert('Gagal mengirim link reset: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = t('sendOtpBtn');
       }
-      pendingResetEmail = inputEmail;
-      pendingResetOtp = String(Math.floor(100000 + Math.random() * 900000));
-      document.getElementById('stepRequestOtpForm').classList.add('hidden');
-      document.getElementById('stepVerifyResetForm').classList.remove('hidden');
-      document.getElementById('otpNoticeBox').innerHTML =
-        `Kode verifikasi untuk <b>${inputEmail}</b>:<br><span class="text-base font-extrabold tracking-widest text-white">${pendingResetOtp}</span>`;
     }
 
-    function confirmResetPassword(e) {
-      e.preventDefault();
-      const otp = document.getElementById('fpOtpInput').value.trim();
-      const newPass = document.getElementById('fpNewPassword').value;
-      if (otp !== pendingResetOtp) {
-        return alert('Kode verifikasi 6 digit tidak cocok.');
-      }
-      const user = db.users.find(u => u.email.toLowerCase() === pendingResetEmail);
-      if (user) user.password = newPass;
-      if ((db.profile.email || '').toLowerCase() === pendingResetEmail) {
-        db.profile.password = newPass;
-      }
-      pendingResetOtp = '';
-      saveDB();
-      alert('Sandi berhasil direset. Silakan login dengan sandi baru.');
-      document.getElementById('loginEmail').value = pendingResetEmail;
-      document.getElementById('loginPassword').value = '';
-      switchAuthTab('login');
-    }
-
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const em = document.getElementById('loginEmail').value.trim().toLowerCase();
       const pw = document.getElementById('loginPassword').value;
       const rem = document.getElementById('remember30Days').checked;
+      const btn = document.getElementById('btnLoginSubmit');
+      btn.disabled = true;
+      btn.innerText = 'Memverifikasi...';
 
-      const user = db.users.find(u => u.email.toLowerCase() === em && u.password === pw);
-      if (!user) {
-        return alert('Email atau password tidak sesuai. Pastikan email sudah terdaftar.');
+      try {
+        const persistence = rem ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION;
+        await fbAuth.setPersistence(persistence);
+        await fbAuth.signInWithEmailAndPassword(em, pw);
+      } catch (err) {
+        alert('Login gagal: Pastikan email sudah aktif dan password benar.\n(' + err.message + ')');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = t('signInBtn');
       }
-
-      db.profile.name = user.name;
-      db.profile.email = user.email;
-      db.profile.password = user.password;
-      setSession(rem, user.email);
-      db.security.sessions.unshift({
-        id: 'ses_' + Date.now(),
-        device: `${navigator.platform || 'Perangkat'} (${rem ? '30 Hari' : 'Sesi'})`,
-        lastActive: new Date().toLocaleString('id-ID')
-      });
-      saveDB();
-      renderWorkspaceInfo();
-      checkAuthScreen();
     }
 
-    function handleRegister(e) {
+    async function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById('regName').value.trim();
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const password = document.getElementById('regPassword').value;
-      const rem = document.getElementById('regRemember30').checked;
+      const btn = document.getElementById('btnRegSubmit');
+      btn.disabled = true;
+      btn.innerText = 'Membuat akun...';
 
-      const existingIdx = db.users.findIndex(u => u.email.toLowerCase() === email);
-      if (existingIdx >= 0) {
-        db.users[existingIdx] = { name, email, password };
-      } else {
-        db.users.push({ name, email, password });
+      try {
+        const cred = await fbAuth.createUserWithEmailAndPassword(email, password);
+        await cred.user.updateProfile({ displayName: name });
+        const initData = mergeWithDefault({
+          profile: { name, email, photo: '' }
+        });
+        await fbDb.collection('users').doc(cred.user.uid).set({
+          ...initData,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (err) {
+        alert('Pendaftaran gagal: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = t('createAccountBtn');
       }
-
-      db.profile.name = name;
-      db.profile.email = email;
-      db.profile.password = password;
-      setSession(rem, email);
-      saveDB();
-      renderWorkspaceInfo();
-      checkAuthScreen();
-      alert(`Akun ${email} berhasil dibuat dan masuk!`);
     }
 
-    function handleLogout() {
+    async function handleLogout() {
       if (!confirm('Logout dari akun Sayang Uang di perangkat ini?')) return;
-      localStorage.removeItem(SESSION_KEY);
-      sessionStorage.removeItem(SESSION_KEY);
-      checkAuthScreen();
+      await fbAuth.signOut();
     }
 
     // Crop Photo Modal
@@ -813,10 +848,6 @@
     async function installPWA() {
       if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; return; }
       alert('Install via menu browser (⋮ / Share) -> "Install app" / "Add to Home Screen".');
-    }
-
-    function saveDB() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
     }
 
     function formatMoney(num) {
@@ -926,7 +957,7 @@
 
     function renderWorkspaceInfo() {
       const name = db.profile?.name || 'Pengguna';
-      const email = db.profile?.email || SUPPORT_EMAIL;
+      const email = db.profile?.email || '-';
       document.getElementById('workspaceNameDisplay').innerText = name;
       document.getElementById('workspacePlanDisplay').innerText = email;
       const av = document.getElementById('workspaceAvatar');
@@ -959,7 +990,6 @@
       const isTrf = type === 'transfer';
       document.getElementById('mCatBox').classList.toggle('hidden', isTrf);
       document.getElementById('mToBox').classList.toggle('hidden', !isTrf);
-      document.getElementById('mFromLabel').innerText = isTrf ? t('accountWallet') : t('accountWallet');
       if (!isTrf) {
         document.getElementById('mCategory').innerHTML = CATEGORIES[type].map(c => `<option value="${c}">${c}</option>`).join('');
       }
@@ -1489,7 +1519,7 @@
                       <p class="text-base font-extrabold">${formatMoney(s.current)} <span class="text-xs font-normal text-slate-400">/ ${formatMoney(s.target)}</span></p>
                       <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div style="width:${pct}%" class="h-full bg-blue-500"></div></div>
                       <div class="flex items-center justify-between pt-1 text-xs">
-                        <button onclick="topupSaving('${s.id}')" class="font-bold text-blue-400 hover:underline">+ ${formatMoney(0).replace('0','')}</button>
+                        <button onclick="topupSaving('${s.id}')" class="font-bold text-blue-400 hover:underline">+ Top Up</button>
                         <button onclick="deleteSavingGoal('${s.id}')" class="font-bold text-rose-400 hover:underline">✕</button>
                       </div>
                     </div>`;
@@ -1830,10 +1860,10 @@
               <input type="text" id="profName" required value="${db.profile.name || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
             </div>
             <div>
-              <label class="text-slate-400">${t('email')}</label>
-              <input type="email" id="profEmail" required value="${db.profile.email || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+              <label class="text-slate-400">${t('email')} (Akun Login)</label>
+              <input type="email" id="profEmail" readonly value="${db.profile.email || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-200/60 dark:bg-[#070b14]/60 border border-slate-200 dark:border-slate-800 text-slate-400 cursor-not-allowed" />
             </div>
-            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">✓</button>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Profil</button>
           </form>
         `;
       } else if (currentSettingsTab === 'preferensi') {
@@ -1882,17 +1912,16 @@
             <h3 class="text-sm font-bold">${t('password')} & PIN</h3>
             <form onsubmit="saveSecurity(event)" class="space-y-3">
               <div>
-                <label class="text-slate-400">${t('newPassword')}</label>
-                <input type="password" id="secPass" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+                <label class="text-slate-400">${t('newPassword')} (Min. 6 karakter)</label>
+                <input type="password" id="secPass" minlength="6" placeholder="Kosongkan jika tidak mengubah sandi" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
               </div>
               <div>
-                <label class="text-slate-400">PIN (4–6)</label>
+                <label class="text-slate-400">PIN Layar Kunci (4–6 digit)</label>
                 <input type="password" id="secPin" maxlength="6" value="${db.security.pin || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
               </div>
-              <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">✓</button>
+              <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Keamanan</button>
             </form>
             <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
-              ${db.security.sessions.slice(0, 5).map(s => `<div class="p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e] flex justify-between"><span>${s.device}</span><span class="text-slate-400">${s.lastActive}</span></div>`).join('')}
               <button type="button" onclick="handleLogout()" class="mt-2 bg-rose-600/15 text-rose-400 font-bold px-3.5 py-2 rounded-xl">${t('logoutBtn')}</button>
             </div>
           </div>
@@ -1939,30 +1968,25 @@
               <button onclick="exportFullJSON()" class="bg-slate-200 dark:bg-slate-800 font-bold px-4 py-2.5 rounded-xl">Backup (.JSON)</button>
             </div>
             <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2.5">
-              <button onclick="resetAllDataOnly()" class="bg-amber-500/15 text-amber-400 border border-amber-500/30 font-bold px-4 py-2.5 rounded-xl">Reset Data</button>
-              <button onclick="deleteAccountPermanently()" class="bg-rose-600 text-white font-bold px-4 py-2.5 rounded-xl">Delete Account</button>
+              <button onclick="resetAllDataOnly()" class="bg-amber-500/15 text-amber-400 border border-amber-500/30 font-bold px-4 py-2.5 rounded-xl">Reset Data Keuangan</button>
             </div>
           </div>
         `;
       }
     }
 
-    function saveProfile(e) {
+    async function saveProfile(e) {
       e.preventDefault();
       const name = document.getElementById('profName').value.trim();
-      const email = document.getElementById('profEmail').value.trim().toLowerCase();
-      const oldEmail = (db.profile.email || '').toLowerCase();
-      const uIdx = db.users.findIndex(u => u.email.toLowerCase() === oldEmail);
-      if (uIdx >= 0) {
-        db.users[uIdx].name = name;
-        db.users[uIdx].email = email;
-      }
       db.profile.name = name;
-      db.profile.email = email;
+      if (fbAuth.currentUser) {
+        await fbAuth.currentUser.updateProfile({ displayName: name }).catch(() => {});
+      }
       saveDB();
       renderWorkspaceInfo();
-      alert('✓');
+      alert('Profil berhasil diperbarui.');
     }
+
     function savePreferences(e) {
       e.preventDefault();
       db.preferences.lang = document.getElementById('prefLang').value;
@@ -1972,20 +1996,26 @@
       db.preferences.groupTransactions = document.getElementById('prefGroup').checked;
       saveDB();
       applyTranslations();
-      alert('✓');
+      alert('Preferensi disimpan.');
     }
-    function saveSecurity(e) {
+
+    async function saveSecurity(e) {
       e.preventDefault();
       const newPass = document.getElementById('secPass').value;
       if (newPass) {
-        db.profile.password = newPass;
-        const u = db.users.find(x => x.email.toLowerCase() === (db.profile.email || '').toLowerCase());
-        if (u) u.password = newPass;
+        try {
+          await fbAuth.currentUser.updatePassword(newPass);
+          document.getElementById('secPass').value = '';
+          alert('Password Firebase berhasil diubah.');
+        } catch (err) {
+          return alert('Untuk mengubah password, silakan logout lalu login kembali terlebih dahulu (' + err.message + ')');
+        }
       }
       db.security.pin = document.getElementById('secPin').value.trim();
       saveDB();
-      alert('✓');
+      alert('Pengaturan keamanan disimpan.');
     }
+
     function saveIntegrations(e) {
       e.preventDefault();
       db.integrations.gmailEnabled = document.getElementById('igGmailOn').checked;
@@ -2062,21 +2092,11 @@
       a.click();
     }
     function resetAllDataOnly() {
-      if (!confirm('Reset?')) return;
-      const keep = { users: db.users, profile: db.profile, preferences: db.preferences, security: db.security, integrations: db.integrations };
+      if (!confirm('Reset semua data transaksi, akun, budget, dan tabungan ke 0?')) return;
+      const keep = { profile: db.profile, preferences: db.preferences, security: db.security, integrations: db.integrations };
       db = mergeWithDefault(keep);
       saveDB();
       renderView();
-    }
-    function deleteAccountPermanently() {
-      if (!confirm('Delete?')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(SESSION_KEY);
-      sessionStorage.removeItem(SESSION_KEY);
-      db = structuredClone(DEFAULT_DB);
-      renderWorkspaceInfo();
-      renderView();
-      checkAuthScreen();
     }
 
     function renderContactPage(el) {
@@ -2116,9 +2136,6 @@
 
     // Init
     applyTheme();
-    checkAuthScreen();
-    renderWorkspaceInfo();
-    applyTranslations();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
