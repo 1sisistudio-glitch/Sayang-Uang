@@ -516,9 +516,6 @@
         gmailEnabled: false,
         gmailTarget: '',
         driveWebhookUrl: '',
-        waEnabled: false,
-        waPhone: '',
-        waApiKey: '',
         telegramEnabled: false,
         telegramBotToken: '',
         telegramChatId: '',
@@ -2087,23 +2084,7 @@
             </div>
           </div>
 
-          <div class="${cardClass()} space-y-3 border-emerald-500/30">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-extrabold text-emerald-400">💬 Integrasi WhatsApp Bot (Gratis)</h3>
-              <label class="flex items-center gap-1.5 font-bold cursor-pointer">
-                <input type="checkbox" id="igWaOn" ${ig.waEnabled ? 'checked' : ''} class="accent-emerald-500 w-4 h-4" />
-                <span class="text-[11px]">Aktif</span>
-              </label>
-            </div>
-            <p class="text-[11px] text-slate-400">Hubungkan nomor WhatsApp Anda via <b>CallMeBot (Gratis)</b> untuk notifikasi laporan harian, pengingat tagihan, dan monitor saldo.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <input type="text" id="igWaPhone" value="${ig.waPhone || ''}" placeholder="No. WA (cth: 6281234567890)"
-                class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
-              <input type="text" id="igWaApiKey" value="${ig.waApiKey || ''}" placeholder="API Key CallMeBot"
-                class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
-            </div>
-            <button type="button" onclick="saveAndTestWaBot()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl transition">🔗 Simpan & Tes Kirim ke WhatsApp</button>
-          </div>
+
 
           <div class="${cardClass()} space-y-3">
             <div class="flex items-center justify-between">
@@ -2211,25 +2192,7 @@
       renderView();
     }
 
-    async function saveAndTestWaBot() {
-      const enabled = document.getElementById('igWaOn').checked;
-      const phone = document.getElementById('igWaPhone').value.trim().replace(/\D/g, '');
-      const apikey = document.getElementById('igWaApiKey').value.trim();
-      db.integrations.waEnabled = enabled;
-      db.integrations.waPhone = phone;
-      db.integrations.waApiKey = apikey;
-      saveDB();
-      if (!phone || !apikey) return alert('Data disimpan! Isi Nomor WA (cth: 62812...) dan API Key CallMeBot untuk tes kirim.');
-      const totalBal = db.accounts.reduce((s, a) => s + a.balance, 0);
-      const text = encodeURIComponent(`✅ Sayang Uang Terhubung!\nTotal Saldo: ${formatMoney(totalBal)}\nTotal Transaksi: ${db.transactions.length}`);
-      const url = `https://api.callmebot.com/whatsapp.php?phone=${phone}&text=${text}&apikey=${apikey}`;
-      try {
-        await fetch(url, { mode: 'no-cors' });
-        alert('✅ Permintaan tes pesan WhatsApp telah dikirim! Cek WhatsApp Anda dalam beberapa detik.');
-      } catch (err) {
-        alert('Gagal mengirim: ' + err.message);
-      }
-    }
+  
 
     async function saveAndTestTgBot() {
       db.integrations.telegramEnabled = document.getElementById('igTgOn').checked;
