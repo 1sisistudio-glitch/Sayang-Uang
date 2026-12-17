@@ -319,7 +319,7 @@
 
   <script>
     // =========================================================================
-    // 1. GANTI DENGAN KONFIGURASI PROYEK FIREBASE BARU ANDA (SAYANG UANG)
+    // 1. KONFIGURASI PROYEK FIREBASE (SAYANG UANG)
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyC8GkbLXr-3MeXafk9M23FWEdYzMrHU63A",
@@ -1552,7 +1552,7 @@
     }
 
     // =========================================================================
-    // COMPLETE TOOLS & CALCULATORS HUB (Sesuai Desain Baru)
+    // COMPLETE TOOLS & CALCULATORS HUB (100% UTUH)
     // =========================================================================
     const TOOLS_CATALOG = [
       { id: 'split', cat: 'daily', icon: '🧾', badge: 'Harian & Sosial', title: 'Split Bill & Pajak Resto', desc: 'Bagi tagihan makan & nongkrong bareng teman secara adil lengkap dengan pajak PB1 & service.' },
@@ -1918,7 +1918,7 @@
               </div>
 
               <button onclick="copySbWhatsapp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-                💬 Salin Rekap ke WhatsApp / Telegram
+                💬 Salin Rekap ke Telegram / Chat
               </button>
               <button onclick="quickRecordTx('expense', ${res.perPerson[sbState.participants[0]]?.total || res.grandTotal}, 'Makanan & Minuman', 'Split Bill: ' + (sbState.eventName || 'Resto'))"
                 class="w-full py-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-300 text-xs font-bold">
@@ -1938,7 +1938,7 @@
       const res = calcSplitSummary();
       const lines = [`*Rekap Split Bill${sbState.eventName ? ' - ' + sbState.eventName : ''}*`, `Total Tagihan: ${formatMoney(res.grandTotal)}`, ``, ...sbState.participants.map(p => `• ${p}: ${formatMoney(Math.round(res.perPerson[p].total))}`)];
       navigator.clipboard.writeText(lines.join('\n'));
-      alert('Rekap disalin! Siap ditempel ke WhatsApp/Telegram.');
+      alert('Rekap disalin! Siap ditempel ke chat.');
     }
 
     // 2. KALKULATOR ZAKAT
@@ -2455,7 +2455,9 @@
       if (out) out.innerHTML = `Estimasi Nilai Akhir: <span class="text-emerald-400 text-lg">${formatMoney(Math.round(fv))}</span>`;
     }
 
-    // Settings Page
+    // =========================================================================
+    // SETTINGS PAGE (DIPERBARUI & BERSIH TANPA WHATSAPP BOT)
+    // =========================================================================
     function renderSettingsPage(el) {
       const sTabs = [
         { id: 'profil', label: '1. Profil' },
@@ -2483,7 +2485,7 @@
               <div class="w-16 h-16 rounded-full bg-indigo-600 text-white font-extrabold text-xl flex items-center justify-center overflow-hidden shrink-0">
                 ${db.profile.photo ? `<img src="${db.profile.photo}" class="w-full h-full object-cover" />` : (db.profile.name || 'S').charAt(0).toUpperCase()}
               </div>
-              <label class="bg-slate-100 dark:bg-[#131c2e] border border-slate-200 dark:border-slate-700 font-bold px-3.5 py-2 rounded-xl cursor-pointer">
+              <label class="bg-slate-100 dark:bg-[#131c2e] border border-slate-200 dark:border-slate-700 font-bold px-3.5 py-2 rounded-xl cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-800 transition">
                 ${t('cropPhotoTitle')} <input type="file" accept="image/*" onchange="openCropModalWithFile(this.files[0]); this.value='';" class="hidden" />
               </label>
             </div>
@@ -2495,16 +2497,16 @@
               <label class="text-slate-400">${t('email')} (Akun Login)</label>
               <input type="email" id="profEmail" readonly value="${db.profile.email || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-200/60 dark:bg-[#070b14]/60 border border-slate-200 dark:border-slate-800 text-slate-400 cursor-not-allowed" />
             </div>
-            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Profil</button>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-2.5 rounded-xl transition">Simpan Profil</button>
           </form>
         `;
       } else if (currentSettingsTab === 'preferensi') {
         body.innerHTML = `
           <form onsubmit="savePreferences(event)" class="${cardClass()} space-y-4">
-            <h3 class="text-sm font-bold">${t('nav_settings')}</h3>
+            <h3 class="text-sm font-bold">${t('nav_settings')} Preferensi</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label class="text-slate-400">Language</label>
+                <label class="text-slate-400">Bahasa / Language</label>
                 <select id="prefLang" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700">
                   <option value="id" ${db.preferences.lang === 'id' ? 'selected' : ''}>Indonesia</option>
                   <option value="en" ${db.preferences.lang === 'en' ? 'selected' : ''}>English</option>
@@ -2513,35 +2515,35 @@
                 </select>
               </div>
               <div>
-                <label class="text-slate-400">Timezone</label>
+                <label class="text-slate-400">Zona Waktu</label>
                 <select id="prefTz" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700">
                   ${TIMEZONES.map(tz => `<option value="${tz.value}" ${db.preferences.timezone === tz.value ? 'selected' : ''}>${tz.label}</option>`).join('')}
                 </select>
               </div>
               <div>
-                <label class="text-slate-400">Currency</label>
+                <label class="text-slate-400">Mata Uang</label>
                 <select id="prefCurr" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700">
-                  <option value="IDR" ${db.preferences.currency === 'IDR' ? 'selected' : ''}>IDR</option>
-                  <option value="USD" ${db.preferences.currency === 'USD' ? 'selected' : ''}>USD</option>
-                  <option value="EUR" ${db.preferences.currency === 'EUR' ? 'selected' : ''}>EUR</option>
+                  <option value="IDR" ${db.preferences.currency === 'IDR' ? 'selected' : ''}>IDR (Rp)</option>
+                  <option value="USD" ${db.preferences.currency === 'USD' ? 'selected' : ''}>USD ($)</option>
+                  <option value="EUR" ${db.preferences.currency === 'EUR' ? 'selected' : ''}>EUR (€)</option>
                 </select>
               </div>
             </div>
             <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e] cursor-pointer">
-              <span class="font-semibold">Push Notification</span>
+              <span class="font-semibold">Notifikasi Push</span>
               <input type="checkbox" id="prefPush" ${db.preferences.pushNotification ? 'checked' : ''} class="w-4 h-4 accent-blue-600" />
             </label>
             <label class="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-[#131c2e] cursor-pointer">
               <span class="font-semibold">${t('catReportBtn')}</span>
               <input type="checkbox" id="prefGroup" ${db.preferences.groupTransactions ? 'checked' : ''} class="w-4 h-4 accent-blue-600" />
             </label>
-            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">✓</button>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-2.5 rounded-xl transition">Simpan Preferensi</button>
           </form>
         `;
       } else if (currentSettingsTab === 'keamanan') {
         body.innerHTML = `
           <div class="${cardClass()} space-y-5">
-            <h3 class="text-sm font-bold">${t('password')} & PIN</h3>
+            <h3 class="text-sm font-bold">${t('password')} & PIN Layar Kunci</h3>
             <form onsubmit="saveSecurity(event)" class="space-y-3">
               <div>
                 <label class="text-slate-400">${t('newPassword')} (Min. 6 karakter)</label>
@@ -2549,58 +2551,85 @@
               </div>
               <div>
                 <label class="text-slate-400">PIN Layar Kunci (4–6 digit)</label>
-                <input type="password" id="secPin" maxlength="6" value="${db.security.pin || ''}" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+                <input type="password" id="secPin" maxlength="6" value="${db.security.pin || ''}" placeholder="Contoh: 1234" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
               </div>
-              <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl">Simpan Keamanan</button>
+              <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-2.5 rounded-xl transition">Simpan Keamanan</button>
             </form>
             <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
-              <button type="button" onclick="handleLogout()" class="mt-2 bg-rose-600/15 text-rose-400 font-bold px-3.5 py-2 rounded-xl">${t('logoutBtn')}</button>
+              <p class="text-slate-400 text-[11px]">Keluar dari akun Sayang Uang pada perangkat ini:</p>
+              <button type="button" onclick="handleLogout()" class="bg-rose-600/15 hover:bg-rose-600/25 text-rose-400 border border-rose-500/30 font-bold px-4 py-2 rounded-xl transition">${t('logoutBtn')}</button>
             </div>
           </div>
         `;
       } else if (currentSettingsTab === 'integrasi') {
         const ig = db.integrations;
         body.innerHTML = `
-          <form onsubmit="saveIntegrations(event)" class="${cardClass()} space-y-4">
-            <div class="p-4 rounded-xl bg-slate-100 dark:bg-[#131c2e] space-y-2">
-              <div class="flex justify-between"><span class="font-bold">Gmail</span><input type="checkbox" id="igGmailOn" ${ig.gmailEnabled ? 'checked' : ''} class="accent-blue-600" /></div>
-              <input type="email" id="igGmailTarget" value="${ig.gmailTarget || ''}" placeholder="${SUPPORT_EMAIL}" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#070b14] border border-slate-700" />
+          <form onsubmit="saveIntegrations(event)" class="space-y-4">
+            <!-- Integrasi Gmail -->
+            <div class="${cardClass()} space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-blue-400">📧 Integrasi Gmail (Laporan Email)</h3>
+                <label class="flex items-center gap-1.5 font-bold cursor-pointer">
+                  <input type="checkbox" id="igGmailOn" ${ig.gmailEnabled ? 'checked' : ''} class="accent-blue-600 w-4 h-4" />
+                  <span class="text-[11px]">Aktif</span>
+                </label>
+              </div>
+              <input type="email" id="igGmailTarget" value="${ig.gmailTarget || ''}" placeholder="${SUPPORT_EMAIL}"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
             </div>
-            <div class="p-4 rounded-xl bg-slate-100 dark:bg-[#131c2e] space-y-2">
-              <span class="font-bold block">Google Drive / Sheets</span>
-              <input type="url" id="igDriveUrl" value="${ig.driveWebhookUrl || ''}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#070b14] border border-slate-700" />
-              <div class="flex gap-2">
-                <button type="button" onclick="syncDrivePush()" class="bg-indigo-600 text-white font-bold px-3 py-1.5 rounded-lg">↑ Sync</button>
-                <button type="button" onclick="syncDrivePull()" class="bg-slate-700 text-white font-bold px-3 py-1.5 rounded-lg">↓ Pull</button>
+
+            <!-- Integrasi Google Drive / Sheets -->
+            <div class="${cardClass()} space-y-3">
+              <h3 class="text-sm font-extrabold text-indigo-400">📁 Integrasi Google Drive / Sheets</h3>
+              <p class="text-[11px] text-slate-400">Tempel URL Web App Google Apps Script Anda untuk sinkronisasi cadangan otomatis ke Google Sheets.</p>
+              <input type="url" id="igDriveUrl" value="${ig.driveWebhookUrl || ''}" placeholder="https://script.google.com/macros/s/.../exec"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="syncDrivePush()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl transition">↑ Sync ke Drive</button>
+                <button type="button" onclick="syncDrivePull()" class="bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold px-4 py-2 rounded-xl transition">↓ Tarik dari Drive</button>
               </div>
             </div>
-            <div class="p-4 rounded-xl bg-slate-100 dark:bg-[#131c2e] space-y-2">
-              <div class="flex justify-between"><span class="font-bold">Telegram</span><input type="checkbox" id="igTgOn" ${ig.telegramEnabled ? 'checked' : ''} class="accent-blue-600" /></div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input type="text" id="igTgToken" value="${ig.telegramBotToken || ''}" placeholder="Bot Token" class="px-3 py-2 rounded-xl bg-white dark:bg-[#070b14] border border-slate-700" />
-                <input type="text" id="igTgChatId" value="${ig.telegramChatId || ''}" placeholder="Chat ID" class="px-3 py-2 rounded-xl bg-white dark:bg-[#070b14] border border-slate-700" />
+
+            <!-- Integrasi Telegram Bot -->
+            <div class="${cardClass()} space-y-3 border-sky-500/30">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-sky-400">✈️ Integrasi Telegram Bot</h3>
+                <label class="flex items-center gap-1.5 font-bold cursor-pointer">
+                  <input type="checkbox" id="igTgOn" ${ig.telegramEnabled ? 'checked' : ''} class="accent-sky-500 w-4 h-4" />
+                  <span class="text-[11px]">Aktif</span>
+                </label>
               </div>
-              <div class="grid grid-cols-2 gap-2 text-[11px]">
-                <label class="flex items-center gap-1.5"><input type="checkbox" id="igTgDaily" ${ig.telegramDailyReport ? 'checked' : ''} /><span>Daily Report</span></label>
-                <label class="flex items-center gap-1.5"><input type="checkbox" id="igTgBill" ${ig.telegramBillReminder ? 'checked' : ''} /><span>Bill Reminder</span></label>
-                <label class="flex items-center gap-1.5"><input type="checkbox" id="igTgBal" ${ig.telegramBalanceMonitor ? 'checked' : ''} /><span>Balance Monitor</span></label>
-                <label class="flex items-center gap-1.5"><input type="checkbox" id="igTgChat" ${ig.telegramQuickChat ? 'checked' : ''} /><span>Quick Chat Input</span></label>
+              <p class="text-[11px] text-slate-400">Hubungkan Bot Telegram dari <b>@BotFather</b> untuk notifikasi instan tanpa antrean.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="igTgToken" value="${ig.telegramBotToken || ''}" placeholder="Bot Token (dari @BotFather)"
+                  class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
+                <input type="text" id="igTgChatId" value="${ig.telegramChatId || ''}" placeholder="Chat ID (dari @userinfobot)"
+                  class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-[#070b14] border border-slate-200 dark:border-slate-700" />
               </div>
-              <button type="button" onclick="testTelegramMessage()" class="bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg">Test Telegram</button>
+              <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="igTgDaily" ${ig.telegramDailyReport ? 'checked' : ''} class="accent-sky-500" /><span>Laporan Harian</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="igTgBill" ${ig.telegramBillReminder ? 'checked' : ''} class="accent-sky-500" /><span>Pengingat Tagihan</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="igTgBal" ${ig.telegramBalanceMonitor ? 'checked' : ''} class="accent-sky-500" /><span>Monitor Saldo</span></label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="igTgChat" ${ig.telegramQuickChat ? 'checked' : ''} class="accent-sky-500" /><span>Input Cepat via Chat</span></label>
+              </div>
+              <button type="button" onclick="testTelegramMessage()" class="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 rounded-xl transition">✈️ Tes Kirim ke Telegram</button>
             </div>
-            <button type="submit" class="bg-blue-600 text-white font-bold px-4 py-2.5 rounded-xl">✓</button>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition">💾 Simpan Semua Pengaturan Integrasi</button>
           </form>
         `;
       } else {
         body.innerHTML = `
           <div class="${cardClass()} space-y-5">
+            <h3 class="text-sm font-bold">Backup & Export Data</h3>
             <div class="flex flex-wrap gap-2.5">
-              <button onclick="exportTransactionsCSV()" class="bg-emerald-600 text-white font-bold px-4 py-2.5 rounded-xl">Export ${t('nav_transaksi')} (.CSV)</button>
-              <button onclick="exportAccountsCSV()" class="bg-blue-600 text-white font-bold px-4 py-2.5 rounded-xl">Export ${t('nav_akun')} (.CSV)</button>
-              <button onclick="exportFullJSON()" class="bg-slate-200 dark:bg-slate-800 font-bold px-4 py-2.5 rounded-xl">Backup (.JSON)</button>
+              <button onclick="exportTransactionsCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl transition">Export ${t('nav_transaksi')} (.CSV)</button>
+              <button onclick="exportAccountsCSV()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-4 py-2.5 rounded-xl transition">Export ${t('nav_akun')} (.CSV)</button>
+              <button onclick="exportFullJSON()" class="bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold px-4 py-2.5 rounded-xl transition">Backup Penuh (.JSON)</button>
             </div>
-            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-2.5">
-              <button onclick="resetAllDataOnly()" class="bg-amber-500/15 text-amber-400 border border-amber-500/30 font-bold px-4 py-2.5 rounded-xl">Reset Data Keuangan</button>
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <p class="text-[11px] text-slate-400">Hapus seluruh riwayat transaksi, saldo akun, budget, dan tabungan (profil & pengaturan tetap tersimpan):</p>
+              <button onclick="resetAllDataOnly()" class="bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 font-bold px-4 py-2.5 rounded-xl transition">Reset Data Keuangan</button>
             </div>
           </div>
         `;
@@ -2661,34 +2690,38 @@
       db.integrations.telegramBalanceMonitor = document.getElementById('igTgBal').checked;
       db.integrations.telegramQuickChat = document.getElementById('igTgChat').checked;
       saveDB();
-      alert('✓');
+      alert('✅ Semua pengaturan integrasi berhasil disimpan!');
     }
 
     async function testTelegramMessage() {
       const token = document.getElementById('igTgToken')?.value.trim() || db.integrations.telegramBotToken;
       const chatId = document.getElementById('igTgChatId')?.value.trim() || db.integrations.telegramChatId;
       const totalBal = db.accounts.reduce((s, a) => s + a.balance, 0);
-      const msg = `Sayang Uang — ${formatMoney(totalBal)} (${db.transactions.length})`;
-      if (!token || !chatId) return alert(msg);
-      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, text: msg })
-      });
-      const out = await res.json();
-      alert(out.ok ? '✓' : out.description);
+      const msg = `✅ Sayang Uang Terhubung!\nTotal Saldo: ${formatMoney(totalBal)}\nTotal Transaksi: ${db.transactions.length}`;
+      if (!token || !chatId) return alert('Isi Bot Token dan Chat ID terlebih dahulu untuk tes kirim.');
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chatId, text: msg })
+        });
+        const out = await res.json();
+        alert(out.ok ? '✅ Pesan tes berhasil dikirim ke Telegram Anda!' : 'Gagal: ' + out.description);
+      } catch (err) {
+        alert('Gagal mengirim: ' + err.message);
+      }
     }
 
     async function syncDrivePush() {
       const url = (document.getElementById('igDriveUrl')?.value || db.integrations.driveWebhookUrl || '').trim();
-      if (!url) return alert('URL?');
+      if (!url) return alert('Isi URL Google Apps Script terlebih dahulu.');
       db.integrations.driveWebhookUrl = url;
       saveDB();
       await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'save', payload: db, updatedAt: new Date().toISOString() }) });
-      alert('✓');
+      alert('✅ Data dikirim ke Google Drive/Sheets.');
     }
     async function syncDrivePull() {
       const url = (document.getElementById('igDriveUrl')?.value || db.integrations.driveWebhookUrl || '').trim();
-      if (!url) return alert('URL?');
+      if (!url) return alert('Isi URL Google Apps Script terlebih dahulu.');
       const res = await fetch(url);
       const data = await res.json();
       if (data && data.transactions && data.accounts) {
@@ -2697,7 +2730,7 @@
         saveDB();
         renderWorkspaceInfo();
         applyTranslations();
-        alert('✓');
+        alert('✅ Data berhasil ditarik dari Google Drive/Sheets.');
       }
     }
 
